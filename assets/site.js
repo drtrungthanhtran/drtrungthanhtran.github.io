@@ -57,10 +57,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // The static artwork remains complete without scripting or with motion disabled.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function play(art) {
+    if (reduceMotion.matches || art.classList.contains('playing')) return;
+    art.classList.add('playing');
+    setTimeout(() => art.classList.remove('playing'), 1700);
+  }
+  const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < 0.5) continue;
+      reveal.unobserve(target);
+      play(target);
+    }
+  }, { threshold: 0.5 }) : null;
+  for (const card of document.querySelectorAll('.research-item')) {
+    const art = card.querySelector('.illustration');
+    reveal?.observe(art);
+    card.addEventListener('pointerenter', () => play(art));
+    const summary = card.querySelector('summary');
+    summary?.addEventListener('focus', () => play(art));
+    summary?.addEventListener('click', () => play(art));
+  }
+
   const navLinks = [...navigation.querySelectorAll('a')];
   const languages = document.querySelector('.language-switch');
   const shared = languages.dataset.sectionIds.split(' ');
   const destinations = [...document.querySelectorAll('main section[id]')].filter(s => shared.includes(s.id));
+  const anchors = [...destinations, ...document.querySelectorAll('#journey, .background-item[id], .publication-list li[id]')];
   const languageLinks = [...languages.querySelectorAll('a')].map(link => ({
     link, path: link.getAttribute('href')
   }));
@@ -69,7 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function showSection(id) {
     if (id === current) return;
     current = id;
-    const active = id === 'presentations' ? 'publications' : id;
+    const section = document.getElementById(id)?.closest('section')?.id || id;
+    const active = section === 'presentations' ? 'publications' : section;
     for (const link of navLinks) {
       if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -86,11 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const atBottom = Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 1;
     const last = destinations[destinations.length - 1];
     let active = atBottom && last ? last.id : section?.id || 'top';
-    const target = destinations.find(s => '#' + s.id === location.hash);
+    const target = anchors.find(s => '#' + s.id === location.hash);
     if (target) {
       // When the header regains focus, keep a visible deep link across languages.
       const top = target.getBoundingClientRect().top;
-      if (top >= headerHeight - 12 && top <= headerHeight + innerHeight / 2 + 1) {
+      const limit = target.matches('section') ? headerHeight + innerHeight / 2 + 1 : innerHeight - 48;
+      if (top >= headerHeight - 12 && top <= limit) {
         active = target.id;
       }
     }
@@ -99,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const initial = location.hash.slice(1);
-  showSection(shared.includes(initial) ? initial : 'top');
+  showSection(anchors.some(s => s.id === initial) ? initial : 'top');
   window.addEventListener('scroll', trackPosition, { passive: true });
   window.addEventListener('resize', trackPosition);
   window.addEventListener('hashchange', trackPosition);
