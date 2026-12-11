@@ -1,22 +1,107 @@
-// Navigation enhancement only. Content and language links work without JavaScript.
-(() => {
-  const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-  if (!("IntersectionObserver" in window)) return;
-  const sections = new Map();
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => sections.set(entry.target.id, entry));
-    const visible = [...sections.values()].filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-    const anchored = visible.find((entry) => `#${entry.target.id}` === window.location.hash);
-    const active = anchored || visible[0];
-    const current = active ? `#${active.target.id}` : null;
-    links.forEach((link) => {
-      if (link.getAttribute("href") === current) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-15% 0px -40% 0px", threshold: [0, 0.2, 0.6] });
-  links.forEach((link) => {
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) observer.observe(section);
+// The links and section anchors also work when JavaScript is unavailable.
+const root = document.documentElement;
+try {
+  root.dataset.theme = localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+} catch {
+  root.dataset.theme = 'light';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const themeSwitch = document.querySelector('.theme-switch');
+  const menuSwitch = document.querySelector('.menu-switch');
+  const navigation = document.querySelector('.main-nav');
+  const header = document.querySelector('.site-header');
+  const compact = window.matchMedia('(max-width: 1000px)');
+
+  function setTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeSwitch.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#081627' : '#f7fbff';
+  }
+
+  setTheme(root.dataset.theme === 'dark');
+  themeSwitch.hidden = false;
+  themeSwitch.addEventListener('click', () => {
+    setTheme(root.dataset.theme !== 'dark');
+    try {
+      localStorage.setItem('profile-theme', root.dataset.theme);
+    } catch {
+      // Keep the in-page selection.
+    }
   });
-})();
+
+  function toggleMenu(open) {
+    menuSwitch.setAttribute('aria-expanded', String(open));
+    navigation.hidden = compact.matches && !open;
+    menuSwitch.hidden = !compact.matches;
+  }
+
+  toggleMenu(false);
+  compact.addEventListener('change', () => toggleMenu(false));
+  menuSwitch.addEventListener('click', () => {
+    toggleMenu(navigation.hidden);
+    if (!navigation.hidden) navigation.querySelector('a').focus({ preventScroll: true });
+  });
+  navigation.addEventListener('click', (event) => {
+    if (event.target.closest('a')) toggleMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && compact.matches && !navigation.hidden) {
+      toggleMenu(false);
+      menuSwitch.focus();
+    }
+  });
+  for (const type of ['focusin', 'click']) {
+    document.addEventListener(type, (event) => {
+      if (!navigation.hidden && compact.matches && !header.contains(event.target)) toggleMenu(false);
+    });
+  }
+
+  const navLinks = [...navigation.querySelectorAll('a')];
+  const languages = document.querySelector('.language-switch');
+  const shared = languages.dataset.sectionIds.split(' ');
+  const destinations = [...document.querySelectorAll('main section[id]')].filter(s => shared.includes(s.id));
+  const languageLinks = [...languages.querySelectorAll('a')].map(link => ({
+    link, path: link.getAttribute('href')
+  }));
+
+  let current;
+  function showSection(id) {
+    if (id === current) return;
+    current = id;
+    const active = id === 'presentations' ? 'publications' : id;
+    for (const link of navLinks) {
+      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    for (const { link, path } of languageLinks) {
+      link.setAttribute('href', path + (id === 'top' ? '' : '#' + id));
+    }
+  }
+
+  function trackPosition() {
+    const headerHeight = header.offsetHeight;
+    const marker = headerHeight + Math.min(innerHeight * 0.3, 240);
+    const section = destinations.filter(s => s.getBoundingClientRect().top <= marker).pop();
+    const atBottom = Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 1;
+    const last = destinations[destinations.length - 1];
+    let active = atBottom && last ? last.id : section?.id || 'top';
+    const target = destinations.find(s => '#' + s.id === location.hash);
+    if (target) {
+      // When the header regains focus, keep a visible deep link across languages.
+      const top = target.getBoundingClientRect().top;
+      if (top >= headerHeight - 12 && top <= headerHeight + innerHeight / 2 + 1) {
+        active = target.id;
+      }
+    }
+    if (scrollY <= 1) active = 'top';
+    showSection(active);
+  }
+
+  const initial = location.hash.slice(1);
+  showSection(shared.includes(initial) ? initial : 'top');
+  window.addEventListener('scroll', trackPosition, { passive: true });
+  window.addEventListener('resize', trackPosition);
+  window.addEventListener('hashchange', trackPosition);
+  window.addEventListener('pageshow', trackPosition);
+});
