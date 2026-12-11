@@ -142,8 +142,7 @@ svg { flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: currentColo
 }
 .hero-inner { display: grid; grid-template-columns: 57% 43%; align-items: center; padding-block: clamp(64px, 6.25vw, 99px); }
 .hero-copy { position: relative; z-index: 1; }
-.specialty { display: flex; gap: 10px; align-items: center; font-size: .965rem; }
-.specialty svg { width: 35px; height: 24px; stroke-width: 2.1; color: var(--bright); }
+.specialty { font-size: .965rem; }
 h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32vw, 4.77rem); line-height: 1.16; letter-spacing: -.051em; }
 .hero-role { color: var(--accent); font-size: clamp(1.13rem, 1.57vw, 1.45rem); font-weight: 660; letter-spacing: -.024em; line-height: 1.52; }
 .hero-intro { margin-top: 22px; font-size: clamp(1.125rem, 1.38vw, 1.26rem); line-height: 1.7; max-width: 30.5em; text-wrap: balance; }
@@ -335,9 +334,8 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   .orbit::before, .orbit i { width: 7px; height: 7px; }
   .orbit-two::before, .orbit-two i { width: 5px; height: 5px; }
   .hero-copy { width: 100%; }
-  .specialty, .hero-actions, .academic-links { justify-content: center; }
+  .hero-actions, .academic-links { justify-content: center; }
   .specialty { font-size: .88rem; }
-  .specialty svg { width: 29px; }
   h1 { margin: 10px auto; font-size: min(10vw, 3.65rem); line-height: 1.22; }
   .hero-role { font-size: clamp(.99rem, 3.98vw, 1.14rem); text-wrap: balance; }
   .hero-intro { margin: 16px auto 0; max-width: 31rem; font-size: 1.08rem; }
