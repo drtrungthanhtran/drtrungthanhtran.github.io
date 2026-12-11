@@ -53,7 +53,7 @@ h1, h2, h3 { color: var(--ink); font-weight: 400; }
 h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height: 1.16; letter-spacing: -.047em; margin-top: 20px; max-width: 620px; }
 .hero-role { margin-top: 15px; font-size: .875rem; font-weight: 500; color: var(--accent); }
 .hero-headline { margin-top: 28px; color: var(--ink); font: 25px/1.45 var(--serif); max-width: 510px; }
-.hero-intro { margin-top: 17px; max-width: 550px; font-size: 14px; line-height: 1.85; }
+.hero-intro { margin-top: 17px; max-width: 550px; font-size: 1.0625rem; line-height: 1.85; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 25px; margin-top: 29px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; min-height: 48px; padding: 10px 21px; text-decoration: none; font-size: 12px; font-weight: 500; border: 1px solid var(--ink); }
 .button-primary { color: #fff; background: var(--ink); }
@@ -80,17 +80,17 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
 .focus-strip li + li::before { content: "+"; color: #758d83; margin-right: 28px; font-weight: 400; }
 .section { padding-top: 80px; padding-bottom: 80px; }
 .section-heading h2 { font: 37px/1.25 var(--serif); letter-spacing: -.025em; margin-top: 15px; max-width: 530px; }
-.section-intro { margin-top: 17px; font-size: 13px; line-height: 1.8; max-width: 580px; color: var(--muted); }
+.section-intro { margin-top: 17px; font-size: 1rem; line-height: 1.8; max-width: 580px; color: var(--muted); }
 .research-list { margin-top: 38px; border-top: 1px solid var(--line); }
 .research-item { display: grid; grid-template-columns: 48px 1fr 1.2fr; gap: 20px; border-bottom: 1px solid var(--line); padding: 28px 0; }
 .research-number { color: var(--accent); font-size: 11px; font-weight: 500; padding-top: 3px; }
 .research-item h3 { font: 23px/1.4 var(--serif); letter-spacing: -.02em; max-width: 275px; }
-.research-item p { font-size: 13px; line-height: 1.85; }
+.research-item p { font-size: 1rem; line-height: 1.85; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
 .tags li { color: #4a665a; background: var(--mist); border: 1px solid #e1e8e1; padding: 3px 9px; font-size: .8125rem; line-height: 1.6; }
 .research-principle { display: flex; gap: 28px; align-items: baseline; padding-top: 25px; }
 .research-principle span { flex-shrink: 0; }
-.research-principle p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.research-principle p { color: var(--muted); font-size: .9375rem; line-height: 1.8; }
 .publications-section { background: #f0f3ef; border-top: 1px solid #e5eae3; border-bottom: 1px solid #e5eae3; }
 .publications-inner { display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; padding-block: 56px; align-items: center; }
 .publication-pending { border-left: 1px solid #cbd6cd; padding-left: 35px; }
@@ -100,7 +100,7 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
 .publication-list { display: flex; flex-direction: column; gap: 24px; }
 .publication-list li { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
 .publication-list h3 { font: 21px/1.5 var(--serif); margin: 8px 0; }
-.publication-list p:not(.eyebrow), .publication-list a { font-size: .875rem; }
+.publication-list p:not(.eyebrow), .publication-list a { font-size: .9375rem; }
 .background-section { display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; }
 .background-section .section-heading h2 { max-width: 300px; }
 .qualification { margin-top: 33px; padding-left: 14px; border-left: 2px solid #bdcfc1; }
@@ -108,15 +108,15 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
 .background-item { border-top: 1px solid var(--line); padding: 24px 0; }
 .background-item:first-child { border-top-color: var(--ink); }
 .background-item:last-child { border-bottom: 1px solid var(--line); }
-.background-item h3 { font-size: 15px; font-weight: 500; line-height: 1.6; margin-top: 8px; }
-.background-role { font-size: 12px; color: var(--text); margin-top: 3px; }
-.background-detail { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.background-item h3 { font-size: 1rem; font-weight: 500; line-height: 1.6; margin-top: 8px; }
+.background-role { font-size: .9375rem; color: var(--text); margin-top: 3px; }
+.background-detail { font-size: .875rem; color: var(--muted); margin-top: 3px; }
 .contact-section { background: var(--ink); color: #e0e9e6; }
 .contact-inner { display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; padding-block: 53px; align-items: center; }
 .contact-section .eyebrow { color: #b9d1c6; }
 .contact-section h2 { color: #f7faf5; font: 34px/1.3 var(--serif); letter-spacing: -.025em; margin-top: 12px; }
-.contact-section .contact-intro { margin-top: 12px; font-size: 12px; color: #d0ded9; }
-.contact-content { padding-left: 35px; border-left: 1px solid #60818a; font-size: 13px; line-height: 1.85; }
+.contact-section .contact-intro { margin-top: 12px; font-size: .9375rem; color: #d0ded9; }
+.contact-content { padding-left: 35px; border-left: 1px solid #60818a; font-size: .9375rem; line-height: 1.85; }
 .contact-content a { color: #f7faf5; }
 .contact-content a:hover { color: #fff; text-decoration-thickness: 2px; }
 .contact-content ul { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 12px; }
@@ -172,7 +172,6 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
   .hero { gap: 34px; padding-top: 50px; padding-bottom: 45px; }
   h1 { font-size: 53px; }
   .hero-headline { font-size: 22px; }
-  .hero-intro { font-size: 13px; }
   .portrait-placeholder { min-height: 300px; padding: 25px 20px; }
   .hero-actions { gap: 10px 16px; }
   .button { gap: 18px; padding-inline: 16px; }
@@ -202,7 +201,7 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
   h1 { font-size: clamp(42px, 12vw, 62px); line-height: 1.18; letter-spacing: -.045em; margin-top: 16px; }
   .hero-role { margin-top: 12px; }
   .hero-headline { font-size: 24px; margin-top: 23px; }
-  .hero-intro { font-size: 13px; line-height: 1.85; margin-top: 14px; }
+  .hero-intro { margin-top: 14px; }
   .hero-actions { margin-top: 23px; gap: 10px 20px; }
   .profile-panel { padding-top: 0; }
   .portrait-placeholder { min-height: 195px; padding: 20px; }
@@ -216,15 +215,14 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
   .focus-strip li::before { content: ""; display: inline-block; height: 3px; width: 3px; background: var(--accent); border-radius: 50%; margin-right: 10px; vertical-align: middle; }
   .section { padding-block: 46px; }
   .section-heading h2 { font-size: 32px; margin-top: 12px; }
-  .section-intro { margin-top: 13px; font-size: 12px; }
+  .section-intro { margin-top: 13px; }
   .research-list { margin-top: 27px; }
   .research-item { grid-template-columns: 24px 1fr; padding-block: 24px; gap: 11px; }
   .research-item h3 { max-width: none; font-size: 22px; }
   .research-body { grid-column: 2; }
-  .research-item p { font-size: 12px; }
   .tags { gap: 6px; margin-top: 11px; }
   .research-principle { display: block; padding-top: 21px; }
-  .research-principle p { margin-top: 9px; font-size: 11px; }
+  .research-principle p { margin-top: 9px; }
   .publications-inner, .background-section, .contact-inner { grid-template-columns: 1fr; gap: 25px; }
   .publications-inner { padding-block: 37px; }
   .publication-pending { padding-left: 19px; }
@@ -233,10 +231,9 @@ h1 { font-family: var(--serif); font-size: clamp(48px, 5.6vw, 76px); line-height
   .background-section .section-heading h2 { max-width: none; }
   .qualification { margin-top: 21px; }
   .background-item { padding-block: 20px; }
-  .background-item h3 { font-size: 14px; }
   .contact-inner { padding-block: 36px; }
   .contact-section h2 { font-size: 32px; }
-  .contact-content { padding-left: 19px; font-size: 12px; }
+  .contact-content { padding-left: 19px; }
   .site-footer { align-items: flex-start; flex-direction: column; padding-block: 27px; gap: 14px; }
   .footer-end { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
   .footer-name { font-size: 18px; }
