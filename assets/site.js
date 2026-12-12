@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const languages = document.querySelector('.language-switch');
   const shared = languages.dataset.sectionIds.split(' ');
   const destinations = [...document.querySelectorAll('main section[id]')].filter(s => shared.includes(s.id));
-  const anchors = [...destinations, ...document.querySelectorAll('#journey, .background-item[id], .publication-list li[id]')];
+  const anchors = [...destinations, ...document.querySelectorAll('.research-tool[id], #journey, .background-item[id], .publication-list li[id]')];
   const languageLinks = [...languages.querySelectorAll('a')].map(link => ({
     link, path: link.getAttribute('href')
   }));
