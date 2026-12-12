@@ -28,8 +28,8 @@
   --wash: #f5f9fc;
   --line: #d7e3ec;
   --header: rgb(255 255 255 / 94%);
-  --hero: linear-gradient(110deg, #fcfeff 0%, #f5faff 54%, #e8f6fa 100%);
-  --halo: #b6edf888;
+  --map-card: linear-gradient(110deg, #fcfeff 0%, #f5faff 54%, #e8f6fa 100%);
+  --land: linear-gradient(145deg, #008f99, #7294bc 55%, #008b98);
   --ring: #228ba848;
   --shadow: 0 14px 42px #203d6410;
   --focus: #cc5804;
@@ -49,8 +49,8 @@
   --wash: #10233a;
   --line: #2a435b;
   --header: rgb(8 22 39 / 94%);
-  --hero: linear-gradient(115deg, #081627 0%, #0c2036 55%, #0b3546);
-  --halo: #1d8e9952;
+  --map-card: linear-gradient(115deg, #081627 0%, #0c2036 55%, #0b3546);
+  --land: linear-gradient(135deg, #5cd5dc, #93b4e1, #54c9c3);
   --ring: #5deaea57;
   --shadow: 0 14px 42px #020e1a3b;
   --focus: #ffba68;
@@ -128,21 +128,28 @@ svg { flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: currentColo
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse 40% 72% at 79% 47%, var(--halo), transparent 100%), var(--hero);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero::before {
-  background: linear-gradient(110deg, #00858d 44%, #2978e4 63%, #008983 83%, #00aabb);
-  mask: url("signal.webp") center / 100% 100% no-repeat luminance;
-}
-.hero::after {
-  background: radial-gradient(var(--ring) .95px, transparent 1px) 50% 50% / 19px 19px;
-  mask-image: linear-gradient(100deg, transparent 40%, #0007 86%, #0002);
+/* Keep the world map anchored to the portrait at every breakpoint. */
+.portrait-stage::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 40%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 252%;
+  aspect-ratio: 1080 / 500;
+  background: linear-gradient(90deg, var(--paper) 16%, transparent 40%), var(--land);
+  mask: url("world.webp") center / contain no-repeat;
+  opacity: .43;
 }
 .hero-inner { display: grid; grid-template-columns: 57% 43%; align-items: center; padding-block: clamp(64px, 6.25vw, 99px); }
 .hero-copy { position: relative; z-index: 1; }
-.specialty { font-size: .965rem; }
+.specialty { width: fit-content; font-size: .965rem; font-weight: 800; color: #005b65; }
+[data-theme="dark"] .specialty { color: #89ede5; }
 h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32vw, 4.77rem); line-height: 1.16; letter-spacing: -.051em; }
 .hero-role { color: var(--accent); font-size: clamp(1.13rem, 1.57vw, 1.45rem); font-weight: 660; letter-spacing: -.024em; line-height: 1.52; }
 .hero-intro { margin-top: 22px; font-size: clamp(1.125rem, 1.38vw, 1.26rem); line-height: 1.7; max-width: 30.5em; text-wrap: balance; }
@@ -349,7 +356,7 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   margin: 0;
   border: 1px solid var(--line);
   border-radius: 21px;
-  background: var(--hero);
+  background: var(--map-card);
   overflow: hidden;
   scroll-margin-top: 22px;
 }
@@ -359,14 +366,50 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #008f99, #7294bc 55%, #008b98);
+  background: var(--land);
   opacity: .43;
   mask: url("journey.webp") center / 100% 100%;
 }
 .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-[data-theme="dark"] .journey-map::before { opacity: .6; background: linear-gradient(135deg, #5cd5dc, #93b4e1, #54c9c3); }
-.journey-map .route { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 6 7; }
+[data-theme="dark"] .journey-map::before { opacity: .6; }
+.journey-map .route, .route-leg { stroke: var(--accent); stroke-width: 2.6; }
+.journey-map .route { stroke-dasharray: 6 7; }
+.route-leg { stroke-dasharray: 100; stroke-dashoffset: 100; visibility: hidden; }
+.route-light { display: none; }
 .journey-map circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2.5; filter: drop-shadow(0 0 4px var(--bright)); }
+/* The complete dashed route is also the fallback for reduced motion and no JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .journey-map.ready .route { opacity: .25; }
+  .leg-one { --start: .25s; --travel: 1.8s; }
+  .leg-two { --start: 2.25s; --travel: .8s; }
+  .tracing .route-leg, .tracing .route-light {
+    display: block;
+    visibility: visible;
+    animation: draw var(--travel) var(--start) cubic-bezier(.36,.1,.36,1) both;
+  }
+  .tracing .route-light {
+    stroke: var(--bright);
+    stroke-dasharray: .05 110;
+    stroke-width: 12;
+    filter: drop-shadow(0 0 5px var(--bright));
+    animation-name: travel;
+  }
+  .tracing circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: arrive .55s ease-out;
+  }
+  .tracing .pin-brest { animation-delay: 2s; }
+  .tracing .pin-toulouse { animation-delay: 3s; }
+}
+@keyframes travel {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  5%, 95% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
+@keyframes arrive {
+  45% { transform: scale(1.7); fill: var(--bright); }
+}
 .city {
   position: absolute;
   display: inline-flex;
@@ -470,7 +513,7 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   .section-link { margin-top: 4px; }
   .background-section .section-heading { display: block; }
   .journey figcaption { padding: 20px 20px 0; font-size: 1.2rem; }
-  .journey-map .route { stroke-width: 3.5; }
+  .journey-map .route, .route-leg { stroke-width: 3.5; }
   .journey-map circle { r: 10px; }
   .contact-content { gap: 25px 48px; }
 }
@@ -487,17 +530,15 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   .menu-switch { margin-right: -6px; }
   .main-nav { gap: 0 15px; }
   .main-nav a { padding-block: 12px; }
-  .hero { background: radial-gradient(ellipse 75% 48% at center 21%, var(--halo), transparent 100%), var(--hero); }
-  .hero-inner { display: flex; flex-direction: column-reverse; gap: 42px; padding-block: 48px 45px; text-align: center; }
-  .hero::before { height: 335px; mask-size: 178% 100%; mask-position: right center; }
-  .hero::after { height: 370px; mask-image: linear-gradient(#0006, transparent); }
+  .hero-inner { display: flex; flex-direction: column-reverse; gap: 46px; padding-block: 48px 45px; text-align: center; }
   .portrait-stage { width: min(52vw, 232px); transform: none; }
+  .portrait-stage::before { width: min(111vw, 265%); left: 50%; top: 43%; background: var(--land); opacity: .52; }
   .portrait-frame { border-width: 5px; }
   .orbit::before, .orbit i { width: 7px; height: 7px; }
   .orbit-two::before, .orbit-two i { width: 5px; height: 5px; }
   .hero-copy { width: 100%; }
   .hero-actions, .academic-links { justify-content: center; }
-  .specialty { font-size: .88rem; }
+  .specialty { margin-inline: auto; font-size: .96rem; letter-spacing: .04em; }
   h1 { margin: 10px auto; font-size: min(10vw, 3.65rem); line-height: 1.22; }
   .hero-role { font-size: clamp(.99rem, 3.98vw, 1.14rem); text-wrap: balance; }
   .hero-intro { margin: 16px auto 0; max-width: 31rem; font-size: 1.08rem; }
@@ -513,7 +554,9 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
   .section-intro { margin-top: 15px; }
   .journey-map { margin-bottom: 10px; }
   .journey-map circle { r: 12px; }
-  .journey-map .route { stroke-width: 4.5; stroke-dasharray: 8 10; }
+  .journey-map .route, .route-leg { stroke-width: 4.5; }
+  .journey-map .route { stroke-dasharray: 8 10; }
+  .tracing .route-light { stroke-width: 17; }
   .publication-list > li + li { margin-top: 22px; padding-top: 25px; }
   .publication-list h3 { text-wrap: pretty; }
   .contact-inner { padding-block: 44px; }
@@ -547,7 +590,7 @@ h1 { margin: 17px 0 13px -.045em; font-weight: 775; font-size: clamp(3rem, 5.32v
 }
 @media print {
   .site-header, .skip-link, .draft-banner, .hero-actions, .back-to-top, .section-link,
-  .illustration, .orbit, .hero::before, .hero::after, .research-item details, .journey { display: none; }
+  .illustration, .orbit, .portrait-stage::before, .research-item details, .journey { display: none; }
   .wrap { width: 100%; }
   body { font-size: 11pt; }
   body, .hero, .contact-section, .site-footer, .publications-section, .research-item { background: white; }

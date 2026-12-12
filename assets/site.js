@@ -80,6 +80,19 @@ document.addEventListener('DOMContentLoaded', () => {
     summary?.addEventListener('click', () => play(art));
   }
 
+  const journey = document.querySelector('.journey-map');
+  if (journey && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    // Let Hanoi enter the viewport before starting the first leg.
+    const watchMap = new IntersectionObserver(([entry]) => {
+      const shortViewport = entry.boundingClientRect.height * 0.8 > innerHeight - header.offsetHeight;
+      if (entry.intersectionRatio < (shortViewport ? 0.5 : 0.8)) return;
+      watchMap.disconnect();
+      if (!reduceMotion.matches) journey.classList.add('tracing');
+    }, { threshold: [0.5, 0.8] });
+    journey.classList.add('ready');
+    watchMap.observe(journey);
+  }
+
   const navLinks = [...navigation.querySelectorAll('a')];
   const languages = document.querySelector('.language-switch');
   const shared = languages.dataset.sectionIds.split(' ');

@@ -137,9 +137,17 @@
         <div class="journey-map">
           <svg viewBox="0 0 900 460" aria-hidden="true">
             <path class="route" d="M747 335 Q510 -63 140 159 Q132 199 173 190"/>
-            <circle cx="140" cy="159" r="7"/>
-            <circle cx="173" cy="190" r="7"/>
-            <circle cx="747" cy="335" r="7"/>
+            <g class="leg-one">
+              <path class="route-leg" pathLength="100" d="M747 335 Q510 -63 140 159"/>
+              <path class="route-light" pathLength="100" d="M747 335 Q510 -63 140 159"/>
+            </g>
+            <g class="leg-two">
+              <path class="route-leg" pathLength="100" d="M140 159 Q132 199 173 190"/>
+              <path class="route-light" pathLength="100" d="M140 159 Q132 199 173 190"/>
+            </g>
+            <circle class="pin-brest" cx="140" cy="159" r="7"/>
+            <circle class="pin-toulouse" cx="173" cy="190" r="7"/>
+            <circle class="pin-hanoi" cx="747" cy="335" r="7"/>
           </svg>
           <a class="city hanoi" href="#place-hanoi">Hà Nội</a><a class="city brest" href="#place-brest">Brest</a><a class="city toulouse" href="#place-toulouse">Toulouse</a>
         </div>
