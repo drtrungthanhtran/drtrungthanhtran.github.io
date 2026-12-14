@@ -7,6 +7,30 @@ try {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Keep the photo out of native save menus without blocking page gestures.
+  const frame = document.querySelector('.portrait-frame');
+  if (frame && frame.querySelector('.portrait-photo')) {
+    for (const type of ['contextmenu', 'dragstart']) {
+      frame.addEventListener(type, event => event.preventDefault());
+    }
+  }
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbitToggle = document.querySelector('.orbit-toggle');
+  if (orbitToggle) {
+    const stage = orbitToggle.closest('.portrait-stage');
+    function setPlaying(playing) {
+      stage.classList.toggle('orbit-playing', playing);
+      orbitToggle.setAttribute('aria-label', playing ? orbitToggle.dataset.pause : orbitToggle.dataset.resume);
+    }
+    const syncMotion = () => setPlaying(!reduceMotion.matches);
+    syncMotion();
+    orbitToggle.addEventListener('click', () => setPlaying(!stage.classList.contains('orbit-playing')));
+    orbitToggle.hidden = false;
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncMotion);
+    else reduceMotion.addListener(syncMotion);
+  }
+
   const themeSwitch = document.querySelector('.theme-switch');
   const menuSwitch = document.querySelector('.menu-switch');
   const navigation = document.querySelector('.main-nav');
@@ -55,19 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener(type, (event) => {
       if (!navigation.hidden && compact.matches && !header.contains(event.target)) toggleMenu(false);
     });
-  }
-
-  // The static artwork remains complete without scripting or with motion disabled.
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const orbitToggle = document.querySelector('.orbit-toggle');
-  if (orbitToggle) {
-    const stage = orbitToggle.closest('.portrait-stage');
-    orbitToggle.addEventListener('click', () => {
-      const paused = stage.classList.toggle('orbit-paused');
-      orbitToggle.setAttribute('aria-label', paused ? orbitToggle.dataset.resume : orbitToggle.dataset.pause);
-    });
-    orbitToggle.hidden = false;
-    stage.classList.add('orbit-enabled');
   }
 
   function play(art) {
