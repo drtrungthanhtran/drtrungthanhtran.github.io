@@ -204,10 +204,33 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .orbit-two::before, .orbit-two i { width: 7px; height: 7px; background: #4a93ee; box-shadow: 0 0 0 5px #4791cd1f; }
 .orbit-two::before { right: 8.55%; top: 22%; transform: translate(50%, -50%); }
 .orbit-two i { left: 5.9%; top: 73.55%; transform: translate(-50%, -50%); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .orbit { transition: transform 1.1s cubic-bezier(.15,.65,.25,1); }
   .portrait-stage:hover .orbit-one { transform: rotate(22deg); }
   .portrait-stage:hover .orbit-two { transform: rotate(-17deg); }
+}
+.orbit-toggle { display: none; }
+@keyframes orbit-turn { to { transform: rotate(1turn); } }
+@media (hover: none) and (prefers-reduced-motion: no-preference),
+       (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .orbit-enabled .orbit-one { animation: orbit-turn 22s linear infinite; }
+  .orbit-enabled .orbit-two { animation: orbit-turn 34s linear infinite reverse; }
+  .orbit-paused .orbit { animation-play-state: paused; }
+  .orbit-toggle {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: -32px;
+    bottom: -19px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--accent);
+  }
+  .orbit-toggle svg { width: 29px; height: 29px; padding: 6px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); stroke-width: 3; }
+  .orbit-toggle .play-icon { display: none; }
+  .orbit-paused .pause-icon { display: none; }
+  .orbit-paused .play-icon { display: block; fill: currentColor; stroke: none; }
 }
 
 /* Research and publications */
@@ -692,7 +715,7 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 }
 @media print {
   .site-header, .skip-link, .draft-banner, .hero-actions, .back-to-top, .section-link,
-  .illustration, .orbit, .portrait-stage::before, .research-item details, .journey { display: none; }
+  .illustration, .orbit, .orbit-toggle, .portrait-stage::before, .research-item details, .journey { display: none; }
   .wrap { width: 100%; }
   body { font-size: 11pt; }
   body, .hero, .contact-section, .site-footer, .publications-section, .ip-section, .research-item { background: white; }

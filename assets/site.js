@@ -59,6 +59,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The static artwork remains complete without scripting or with motion disabled.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbitToggle = document.querySelector('.orbit-toggle');
+  if (orbitToggle) {
+    const stage = orbitToggle.closest('.portrait-stage');
+    orbitToggle.addEventListener('click', () => {
+      const paused = stage.classList.toggle('orbit-paused');
+      orbitToggle.setAttribute('aria-label', paused ? orbitToggle.dataset.resume : orbitToggle.dataset.pause);
+    });
+    orbitToggle.hidden = false;
+    stage.classList.add('orbit-enabled');
+  }
+
   function play(art) {
     if (reduceMotion.matches || art.classList.contains('playing')) return;
     art.classList.add('playing');
