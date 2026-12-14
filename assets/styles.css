@@ -218,7 +218,7 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .orbit-two::before { right: 8.55%; top: 22%; transform: translate(50%, -50%); }
 .orbit-two i { left: 5.9%; top: 73.55%; transform: translate(-50%, -50%); }
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-stage.playing .orbit { animation: orbit-sweep 1.65s ease-in-out; }
+  .portrait-stage.playing .orbit { animation: orbit-sweep 1.5s ease-in-out; }
   .orbit-one { --sweep: 32deg; }
   .orbit-two { --sweep: -24deg; }
 }
