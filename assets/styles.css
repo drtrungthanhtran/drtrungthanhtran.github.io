@@ -217,27 +217,14 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .orbit-two::before, .orbit-two i { width: 7px; height: 7px; background: #4a93ee; box-shadow: 0 0 0 5px #4791cd1f; }
 .orbit-two::before { right: 8.55%; top: 22%; transform: translate(50%, -50%); }
 .orbit-two i { left: 5.9%; top: 73.55%; transform: translate(-50%, -50%); }
-@keyframes orbit-turn {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-stage.playing .orbit { animation: orbit-sweep 1.65s ease-in-out; }
+  .orbit-one { --sweep: 32deg; }
+  .orbit-two { --sweep: -24deg; }
 }
-.orbit-one { animation: orbit-turn 13s linear infinite paused; }
-.orbit-two { animation: orbit-turn 20s linear infinite reverse paused; }
-.orbit-playing .orbit { animation-play-state: running; }
-.orbit-toggle {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  right: -32px;
-  bottom: -19px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: var(--accent);
+@keyframes orbit-sweep {
+  50% { transform: rotate(var(--sweep)); }
 }
-.orbit-toggle svg { width: 29px; height: 29px; padding: 6px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); stroke-width: 3; }
-.orbit-toggle .play-icon { fill: currentColor; stroke: none; }
-.orbit-playing .play-icon, .portrait-stage:not(.orbit-playing) .pause-icon { display: none; }
 
 /* Research and publications */
 .research-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
@@ -720,7 +707,7 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 }
 @media print {
   .site-header, .skip-link, .draft-banner, .hero-actions, .back-to-top, .section-link,
-  .illustration, .orbit, .orbit-toggle, .portrait-stage::before, .research-item details, .journey { display: none; }
+  .illustration, .orbit, .portrait-stage::before, .research-item details, .journey { display: none; }
   .wrap { width: 100%; }
   body { font-size: 11pt; }
   body, .hero, .contact-section, .site-footer, .publications-section, .ip-section, .research-item { background: white; }

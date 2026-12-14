@@ -16,21 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const orbitToggle = document.querySelector('.orbit-toggle');
-  if (orbitToggle) {
-    const stage = orbitToggle.closest('.portrait-stage');
-    function setPlaying(playing) {
-      stage.classList.toggle('orbit-playing', playing);
-      orbitToggle.setAttribute('aria-label', playing ? orbitToggle.dataset.pause : orbitToggle.dataset.resume);
-    }
-    const syncMotion = () => setPlaying(!reduceMotion.matches);
-    syncMotion();
-    orbitToggle.addEventListener('click', () => setPlaying(!stage.classList.contains('orbit-playing')));
-    orbitToggle.hidden = false;
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncMotion);
-    else reduceMotion.addListener(syncMotion);
-  }
-
   const themeSwitch = document.querySelector('.theme-switch');
   const menuSwitch = document.querySelector('.menu-switch');
   const navigation = document.querySelector('.main-nav');
@@ -93,8 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
       play(target);
     }
   }, { threshold: 0.5 }) : null;
-  for (const card of document.querySelectorAll('.research-item')) {
-    const art = card.querySelector('.illustration');
+  for (const card of document.querySelectorAll('.portrait-stage, .research-item')) {
+    const art = card.matches('.portrait-stage') ? card : card.querySelector('.illustration');
     reveal?.observe(art);
     card.addEventListener('pointerenter', () => play(art));
     const summary = card.querySelector('summary');
