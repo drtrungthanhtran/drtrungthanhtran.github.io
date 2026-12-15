@@ -87,6 +87,53 @@ document.addEventListener('DOMContentLoaded', () => {
     summary?.addEventListener('click', () => play(art));
   }
 
+  const network = document.querySelector('.network-map');
+  if (network) {
+    if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .25) return;
+        observer.disconnect();
+        network.classList.add('revealed');
+      }, { threshold: .25 });
+      observer.observe(network);
+    }
+    const world = network.querySelector('.network-world');
+    const label = world.querySelector('.network-label');
+    function clearCountry() {
+      label.hidden = true;
+      network.querySelectorAll('.highlight').forEach(el => el.classList.remove('highlight'));
+    }
+    function showCountry(event) {
+      clearCountry();
+      const code = event.target.dataset.country;
+      if (!code) return;
+      const area = world.querySelector('path[data-country="' + code + '"]');
+      const name = network.querySelector('button[data-country="' + code + '"]');
+      area.classList.add('highlight');
+      name.classList.add('highlight');
+      if (event.target !== area) return;
+      label.textContent = name.textContent;
+      label.hidden = false;
+      const bounds = world.getBoundingClientRect();
+      const half = label.offsetWidth / 2;
+      label.style.left = Math.max(half, Math.min(bounds.width - half, event.clientX - bounds.left)) + 'px';
+      label.style.top = (event.clientY - bounds.top - 10) + 'px';
+    }
+    network.addEventListener('pointerover', showCountry);
+    network.addEventListener('click', showCountry);
+    network.addEventListener('focusin', showCountry);
+    network.addEventListener('focusout', clearCountry);
+    network.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') clearCountry();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!network.contains(event.target)) clearCountry();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') clearCountry();
+    });
+  }
+
   const journey = document.querySelector('.journey-map');
   if (journey && !reduceMotion.matches && 'IntersectionObserver' in window) {
     // Let Hanoi enter the viewport before starting the first leg.
