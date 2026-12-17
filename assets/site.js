@@ -105,13 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function showCountry(event) {
       clearCountry();
-      const code = event.target.dataset.country;
+      const offshore = event.target.closest('.vn-coast');
+      const code = offshore ? 'VN' : event.target.dataset.country;
       if (!code) return;
       const area = world.querySelector('path[data-country="' + code + '"]');
       const name = network.querySelector('button[data-country="' + code + '"]');
       area.classList.add('highlight');
       name.classList.add('highlight');
-      if (event.target !== area) return;
+      if (event.target !== area && !offshore) return;
       label.textContent = name.textContent;
       label.hidden = false;
       const bounds = world.getBoundingClientRect();

@@ -358,6 +358,14 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .network-world svg { display: block; width: 100%; height: auto; fill: var(--coast); stroke: var(--ocean); stroke-width: 2.6; }
 .network-world path[data-country] { fill: var(--accent); cursor: pointer; }
 .network-world path.highlight { fill: var(--bright); stroke: var(--ink); stroke-width: 5; filter: drop-shadow(0 0 12px var(--bright)); }
+/* Shared colour and hover state for all parts of Vietnam. */
+.network-world path[data-country="VN"] { stroke-width: 1.1; }
+.network-world .vn-coast { fill: var(--accent); stroke: var(--accent); cursor: pointer; }
+.vn-coast > * { vector-effect: non-scaling-stroke; stroke-width: .95px; }
+.network-world path.highlight[data-country="VN"] ~ .vn-coast { fill: var(--bright); stroke: var(--bright); }
+@media (prefers-reduced-motion: no-preference) {
+  .network-map.revealed .vn-coast { animation: shade-country .85s ease-out .55s backwards; }
+}
 .network-label {
   position: absolute;
   transform: translate(-50%, -100%);
