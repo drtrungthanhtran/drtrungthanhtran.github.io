@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const preview = new URLSearchParams(location.search);
   const fixed = {227:'doctors-day',228:'m0228',308:'womens-day',315:'m0315',323:'m0323',
-    617:'m0617',828:'m0828',1020:'vn-womens-day',1120:'teachers-day'};
+    617:'m0617',827:'m0828',828:'m0828',1020:'vn-womens-day',1120:'teachers-day'};
   const festivals = [...Object.values(fixed),'new-year','tet','kings','reunion','bastille','national-day','christmas'];
   const animals = 'monkey rooster dog pig rat buffalo tiger cat dragon snake horse goat'.split(' ');
   // Vietnam civil dates for 28/12 (previous lunar year), 1/1 and 10/3. Non-leap months.
@@ -98,7 +98,7 @@
       js.onload=()=>window.renderCouverture?.(window.currentFestival);
       document.head.append(css,js);
     }
-    window.currentFestival={...current,animal,mark,clip:id==='m0617'?url:null};
+    window.currentFestival={...current,animal,mark,url,clip:id==='m0617'?url:null};
     window.renderCouverture?.(window.currentFestival);
   }
   refresh();

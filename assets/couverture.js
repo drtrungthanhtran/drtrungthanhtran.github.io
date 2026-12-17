@@ -204,15 +204,95 @@
       movie.play().then(()=>{cancelAnimationFrame(raf);draw()}).catch(()=>{});
     }};
   }
-  function interactions(stage,{id,mark,clip},signal){
+  // Match the projected sky and the horizon of the static artwork.
+  function seaMotion(hero,src,signal){
+    const surface=decoration(hero,'sea-motion','canvas');
+    const ctx=surface.getContext('2d'),image=new Image();
+    const glow=hero.querySelector('.glow');
+    let raf=0,clock;
+    function stop(){
+      cancelAnimationFrame(raf);
+      ctx.clearRect(0,0,surface.width,surface.height);
+    }
+    function draw(){
+      if(signal.aborted)return;
+      const t=clock.currentTime/1000;
+      if(t>=5.5||clock.playState==='idle'){stop();return}
+      raf=requestAnimationFrame(draw);
+      const w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio,2);
+      const mobile=matchMedia('(max-width:767px)').matches;
+      const scale=(mobile?Math.min(innerWidth*1.33,617):h)/846;
+      const x=glow.offsetLeft,y=glow.offsetTop+298*scale;
+      const width=Math.round(w*d),height=Math.round(h*d);
+      if(surface.width!==width||surface.height!==height){surface.width=width;surface.height=height}
+      ctx.setTransform(d,0,0,d,0,0);
+      ctx.clearRect(0,0,w,h);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(scale,scale);
+      // Sample narrow bands of the original water. Ripples grow towards the viewer.
+      const envelope=Math.min(1,t*1.8,(5.5-t)*1.25);
+      if(image.naturalWidth){
+        const center=image.naturalWidth/2;
+        for(let i=3;i<250;i+=2){
+          const z=i/250,phase=13*Math.sqrt(i)-t*3.1;
+          const dx=(1+6*z)*Math.sin(phase)*Math.cos(.17*i+t);
+          const dy=(.6+3*z)*Math.sin(phase*.6+t*.36);
+          ctx.globalAlpha=envelope*.84*Math.min(1,i/17)*Math.pow(1-z,1.3);
+          ctx.drawImage(image,center-200,591+i+dy,400,2,-200+dx,i,400,2.4);
+        }
+      }
+      // Blend the animated reflection into the unlit sea.
+      const edges=ctx.createLinearGradient(-200,0,200,0);
+      edges.addColorStop(0,'transparent');edges.addColorStop(.29,'black');
+      edges.addColorStop(.71,'black');edges.addColorStop(1,'transparent');
+      ctx.globalAlpha=1;
+      ctx.globalCompositeOperation='destination-in';
+      ctx.fillStyle=edges;
+      ctx.fillRect(-210,0,420,255);
+      ctx.globalCompositeOperation='source-over';
+      for(let i=0;i<80;i++){
+        const z=(i+.5)/80,phase=i*7.7+t*3;
+        const u=(12+z*85)*Math.sin(i*37)+5*Math.cos(phase*.4);
+        ctx.globalAlpha=envelope*.65*Math.pow(Math.max(0,Math.cos(phase)),3)*(1-z);
+        ctx.fillStyle='#ffe2ad';
+        ctx.fillRect(u,5+z*164+2*Math.sin(phase*.5),3+12*z,1.4);
+      }
+      // A single illustrative track. The mirror point is below the water crop.
+      const p=(t-1.05)/.93;
+      if(p>0&&p<1){
+        const dx=mobile?-108:-175,dy=mobile?154:110;
+        ctx.translate((mobile?-437:-235)+dx*p,(mobile?-410:-576)+dy*p);
+        ctx.rotate(Math.atan2(dy,dx));
+        ctx.globalAlpha=Math.sin(Math.PI*p)**.75;
+        const len=Math.min(108,210*p);
+        const tail=ctx.createLinearGradient(-len,0,0,0);
+        tail.addColorStop(0,'#88bdff00');tail.addColorStop(.8,'#c7e4ffb0');tail.addColorStop(1,'#fffae6');
+        ctx.fillStyle=tail;ctx.shadowColor='#9dcaff';ctx.shadowBlur=6;
+        ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,-1.45);ctx.lineTo(0,1.45);ctx.fill();
+        ctx.fillStyle='#fffbea';ctx.beginPath();ctx.arc(0,0,2.1,0,Math.PI*2);ctx.fill();
+      }
+      ctx.restore();
+    }
+    return {stop,play(){
+      stop();
+      clock=glow.getAnimations().find(a=>a.animationName==='starlight');
+      if(!clock)return;
+      if(!image.src)image.src=src;
+      raf=requestAnimationFrame(draw);
+    }};
+  }
+  function interactions(stage,{id,mark,clip,url},signal){
     const film=clip?shortFilm(stage.querySelector('canvas.corner'),clip,signal):null;
     const hero=stage.closest('.hero'),frame=stage.querySelector('.portrait-frame');
+    const sea=id==="m0828"?seaMotion(hero,url,signal):null;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const desktop=matchMedia('(hover: hover) and (pointer: fine)');
     let nextTap=0,nextHover=0,opening=0,hovering=false,ready=false;
     const stop=()=>{
       clearTimeout(opening);
       film?.stop();
+      sea?.stop();
       delete hero.dataset.play;
       for(const attr of ['role','tabindex','aria-labelledby','aria-label'])frame.removeAttribute(attr);
     };
@@ -229,6 +309,7 @@
         a.currentTime=0;
         a.play();
       }
+      sea?.play();
     }
     function enable(){
       stop();

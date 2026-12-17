@@ -469,3 +469,11 @@
   [data-mark="m0828"] .glow{animation:starlight 5.5s ease-in-out both}
 }
 @keyframes starlight{0%,100%{opacity:0;scale:.55}36%{opacity:1;scale:1.28}}
+@media screen {
+  [data-mark="m0828"] .sea-motion{inset:0;width:100%;height:100%;z-index:0}
+  [data-mark="m0828"] .portrait-stage{z-index:1}
+  [data-mark="m0828"][data-theme="dark"] .sea-motion{filter:grayscale(1)}
+  @media(max-width:767px){
+    [data-mark="m0828"] .sea-motion{mask-image:linear-gradient(black var(--horizon),transparent calc(var(--horizon) + 108px))}
+  }
+}
