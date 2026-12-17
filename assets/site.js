@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const destinations = [...document.querySelectorAll('main section[id]')].filter(s => shared.includes(s.id));
   const anchors = [...destinations, ...document.querySelectorAll('.research-tool[id], .project[id], #journey, #education, .background-item[id], .publication-list li[id], .application-list li[id]')];
   const languageLinks = [...languages.querySelectorAll('a')].map(link => ({
-    link, path: link.getAttribute('href')
+    link, path: link.getAttribute('href') + (new URLSearchParams(location.search).has('festival') ? location.search : '')
   }));
 
   let current;

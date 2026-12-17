@@ -143,7 +143,7 @@ svg { flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: currentColo
   width: 252%;
   aspect-ratio: 1080 / 500;
   background: linear-gradient(90deg, var(--paper) 16%, transparent 40%), var(--land);
-  mask: url("world.webp") center / contain no-repeat;
+  mask: var(--hero-mask, url("world.webp")) center / contain no-repeat;
   opacity: .43;
 }
 .hero-inner { display: grid; grid-template-columns: 57% 43%; align-items: center; padding-block: clamp(64px, 6.25vw, 99px); }
@@ -207,6 +207,48 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .portrait-placeholder { height: 100%; background: var(--wash); display: grid; place-content: center; justify-items: center; padding: 20%; text-align: center; }
 .portrait-initials { font: 4rem/1 Georgia, serif; }
 .portrait-note, .cv-status { color: var(--muted); font-size: .875rem; }
+/* Persistent Ngọc Lũ watermark on all nine covers. The left
+   edge of .hero bisects the drum, independently of the portrait grid. */
+@media screen {
+  :root {
+    --drum-opacity: .08;
+    --drum-ink: var(--ink);
+  }
+  :root[data-theme="dark"] { --drum-opacity: .10; }
+  :root[data-couverture="kings"] { --drum-opacity: .16; --drum-ink: var(--bright); }
+  :root[data-couverture="kings"][data-theme="dark"] { --drum-opacity: .19; }
+  :root .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: 0;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: clamp(500px,46vw,680px);
+    aspect-ratio: 1;
+    mask: url("cover-hung-kings.webp") center / contain no-repeat;
+    background: linear-gradient(90deg, var(--drum-ink) 50%, var(--bright) 78%,
+      color-mix(in srgb,var(--bright) 45%,transparent) 96%,transparent);
+    opacity: var(--drum-opacity);
+  }
+}
+@media screen and (max-width:767px) {
+  :root:not([data-couverture="kings"]) .hero::before { opacity:.06; }
+  :root .hero::before {
+    width: clamp(320px,95vw,450px);
+    top: calc(50% + 106px);
+  }
+  /* The map ends at most 278px below the top of .hero. Reserve 12px
+     beyond it before the top of the drum, even when the copy wraps less. */
+  :root .hero::before {
+    top: max(calc(50% + 106px), calc(290px + clamp(160px,47.5vw,225px)));
+  }
+}
+.drum-source {font-size:.82rem;margin-top:5px}
+.drum-source a {text-decoration:underline;text-underline-offset:.18em}
+/* Keep cropped masks out of the portrait until the holiday stylesheet is ready. */
+:root:is([data-couverture="kings"],[data-couverture="national-day"],[data-couverture="reunion"]) .portrait-stage::before {visibility:hidden}
 /* Research and publications */
 .research-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
 .research-item {
@@ -671,16 +713,8 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
   .menu-switch { margin-right: -6px; }
   .main-nav { gap: 0 15px; }
   .main-nav a { padding-block: 12px; }
-  .hero-inner { display: flex; flex-direction: column-reverse; gap: 46px; padding-block: 48px 45px; text-align: center; }
-  .portrait-stage { width: min(52vw, 232px); transform: none; }
-  .portrait-stage::before { width: min(111vw, 265%); left: 50%; top: 43%; background: var(--land); opacity: .52; }
   .portrait-frame { border-width: 5px; }
-  .hero-copy { width: 100%; }
-  .hero-actions, .academic-links { justify-content: center; }
-  .specialty { margin-inline: auto; font-size: .96rem; letter-spacing: .04em; }
-  h1 { margin: 10px auto; font-size: min(9vw, 3.65rem); line-height: 1.22; }
   .hero-role { font-size: clamp(.99rem, 3.98vw, 1.14rem); text-wrap: balance; }
-  .hero-intro { margin: 16px auto 0; max-width: 31rem; font-size: 1.08rem; }
   .academic-links { gap: 0 18px; }
   .academic-links a { font-size: .9rem; }
   .section { padding-block: 45px; }
@@ -742,7 +776,7 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 h1,h2,.project h3,.network-map figcaption,.journey figcaption{font-family:Editorial,Georgia,serif;font-weight:600;letter-spacing:-.036em}
 h1{font-size:min(4.85vw,4.35rem);line-height:1.18}
 h1 .credential{font-size:.46em;font-weight:520;letter-spacing:-.025em}
-@media(max-width:720px){h1{font-size:min(8.9vw,3.55rem)}}
+@media(max-width:767px){h1{font-size:min(8.9vw,3.55rem)}}
 :root{--ink:#122136;--text:#364456;--muted:#536173;--accent:#1c4870;--bright:#956333;--paper:#fbfaf7;--wash:#f3f1ec;--line:#deded7;--foot:#132b42;
  --button:var(--accent);--on-button:var(--paper);--button-hover:color-mix(in srgb,var(--accent),var(--ink) 32%);
  --header:color-mix(in srgb,var(--paper) 96%,transparent);--ring:color-mix(in srgb,var(--bright) 43%,transparent);
@@ -771,7 +805,15 @@ h1::after,.research-item summary::after{content:none}
 .illustration,[data-theme=dark] .illustration{--tint:linear-gradient(125deg,var(--wash),color-mix(in srgb,var(--accent) 10%,var(--paper)));background-color:var(--wash);filter:saturate(.48)}
 .illustration .signals path:nth-child(n){stroke:var(--accent)}
 .illustration .signals path:nth-child(2){stroke:var(--bright)}
-@media(max-width:720px){.hero-inner{padding-block:40px 36px;gap:36px}.hero-actions{margin-top:20px}.academic-links{margin-top:14px}.hero-intro{line-height:1.58}.specialty{font-size:.82rem}}
+@media(max-width:767px){
+ .hero-inner{display:flex;flex-direction:column-reverse;padding-block:40px 36px;gap:36px;text-align:center}
+ .hero-copy{width:100%}
+ .hero-actions,.academic-links{justify-content:center}
+ .specialty{margin-inline:auto;letter-spacing:.04em}
+ h1{margin:10px auto;line-height:1.22}
+ .hero-intro{margin:16px auto 0;max-width:31rem;font-size:1.08rem}
+ .portrait-stage::before{width:min(111vw,265%);left:50%;top:43%;background:var(--land)}
+ .hero-actions{margin-top:20px}.academic-links{margin-top:14px}.hero-intro{line-height:1.58}.specialty{font-size:.82rem}}
 
 
 
@@ -782,16 +824,16 @@ h1::after,.research-item summary::after{content:none}
 .specialty::before{content:"";display:inline-block;width:28px;height:2px;background:var(--bright)}
 .illustration{filter:saturate(.45) sepia(.13)}
 .research-item,.network-map,.journey{border-radius:12px}
-@media(max-width:720px){.specialty::after{content:"";width:28px;height:2px;background:var(--bright)}}
+@media(max-width:767px){.specialty::after{content:"";width:28px;height:2px;background:var(--bright)}}
 .language-switch{border-radius:8px}
 .language-switch a{border-radius:5px}
 .portrait-stage{width:77%;aspect-ratio:.9}
 .portrait-frame{border:0;border-radius:50% 50% 12px 12px / 45% 45% 12px 12px;box-shadow:0 12px 30px #132b4217}
 .portrait-stage::after{content:"";position:absolute;inset:-9px;border:1px solid color-mix(in srgb,var(--bright) 74%,var(--line));border-radius:50% 50% 21px 21px / calc(45% + 1px) calc(45% + 1px) 21px 21px;pointer-events:none}
 .portrait-photo{width:163%;top:-52%;left:-38%}
-.portrait-stage::before{opacity:.23}
-@media(max-width:720px){
- .portrait-stage{width:min(47vw,218px)}
+.portrait-stage::before{opacity:.22}
+@media(max-width:767px){
+ .portrait-stage{width:min(47vw,218px);transform:none}
  :lang(vi) h1{font-size:min(calc(8.9vw - 2.5px),3.4rem)}
 }
 .illustration,[data-theme=dark] .illustration{position:relative;background:linear-gradient(120deg,#f1f3f5,#e6ecf1);filter:none}
@@ -821,42 +863,3 @@ h1::after,.research-item summary::after{content:none}
   .publication-list li, .application-list li, .education-list li, .background-item, .research-item, .research-tool, .hero { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
-
-/* Seasonal greetings. The band leaves the viewport with the profile. */
-#occasion {
-  --field:#163453; --thread:#e7bf84; --letter:#fffaf0;
-  color:var(--letter);
-  background:radial-gradient(ellipse at 50% 140%,#ffffff0d,transparent 70%), var(--field);
-  border-bottom:1px solid #0001;
-}
-#occasion[data-event="christmas"] { --field:#15463e; --thread:#ffe0a2; }
-#occasion[data-event="tet"] { --field:#892338; --thread:#ffda8b; }
-#occasion[data-event="vietnam"] { --field:#a21829; --thread:#ffe16a; }
-#occasion[data-event="kings"] { --field:#552d25; --thread:#f7ce8c; }
-#occasion[data-event="culture"] { --field:#164f56; --thread:#f3cd95; }
-#occasion[data-event="easter"] { --field:#494166; --thread:#f7d8ac; }
-#occasion[data-event="reunion"] { --field:#782634; --thread:#ffda95; }
-#occasion[data-event="france"] { --field:#142e57; --thread:#fff7e1; border-image:linear-gradient(to right,#2856a3 33.33%,#fff 33.33% 66.66%,#e34552 66.66%) 1; border-bottom-width:3px; }
-.occasion-inner { max-width:1100px; margin:auto; padding:9px 22px; display:flex; gap:15px; align-items:center; justify-content:center; }
-.occasion-inner::before,.occasion-inner::after {
-  content:""; height:12px; flex:1; max-width:215px;
-  background:radial-gradient(circle at calc(100% - 5px) 50%,var(--thread) 2px,transparent 2.6px),
-    linear-gradient(90deg,transparent,var(--thread)) left center / calc(100% - 16px) 1px no-repeat;
-  opacity:.72;
-}
-.occasion-inner::after { transform:scaleX(-1); }
-.occasion-inner svg { width:56px; height:56px; color:var(--thread); stroke-width:1.9; }
-.occasion-inner span { display:block; font-size:.78rem; font-weight:710; color:var(--thread); letter-spacing:.075em; text-transform:uppercase; }
-.occasion-inner strong { display:block; font:560 clamp(1.13rem,1.67vw,1.5rem)/1.22 Editorial,Georgia,serif; text-wrap:balance; }
-@media(max-width:720px){
-  .occasion-inner{padding:9px 16px;gap:10px}
-  .occasion-inner::before,.occasion-inner::after{display:none}
-  .occasion-inner svg{width:45px;height:45px}
-  .occasion-inner span{font-size:.72rem}
-  .occasion-inner strong{font-size:1.08rem}
-}
-@media(prefers-reduced-motion:no-preference){
-  .occasion-inner svg { animation:unveil .85s ease-out; }
-  @keyframes unveil { from {opacity:0;transform:translateY(3px)} }
-}
-@media print { #occasion{display:none} }

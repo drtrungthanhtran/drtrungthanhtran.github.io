@@ -1,0 +1,318 @@
+/* The C+ photo always keeps the dimensions and coordinates in styles.css.
+   Holiday art is decorative and never changes the arch geometry. */
+@media screen {
+  [data-couverture] .portrait-stage {z-index:2}
+  [data-couverture] .portrait-stage::before {
+    --speed:2.5s; --reveal:ink-in;
+    background:linear-gradient(120deg,var(--accent),var(--bright));
+    opacity:.52;
+  }
+  [data-couverture="new-year"] .portrait-stage::before {
+    background:linear-gradient(90deg,var(--paper) 16%,transparent 40%),var(--land);
+    opacity:.22
+  }
+  .greeting .note-body {margin:0;line-height:1.65}
+  .greeting .note-links {border:0;padding:0}
+  .year-art {position:absolute;inset:0;z-index:-1;pointer-events:none;color:var(--bright)}
+  .year-engraving {
+    position:absolute;left:-24%;top:48%;transform:translate(-50%,-50%);
+    font:510 min(4vw,58px)/1 Editorial,Georgia,serif;
+    letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;
+    -webkit-text-stroke:.022em currentColor;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 12px var(--paper);
+  }
+  .year-burst {
+    position:absolute;aspect-ratio:1;border-radius:50%;
+    left:100%;top:21%;width:32%;opacity:.77;
+    background:repeating-conic-gradient(currentColor 0deg 1.1deg,transparent 1.4deg 15deg);
+    mask:radial-gradient(circle,transparent 9%,#000 21% 47%,transparent 71%);
+  }
+  .year-burst::after {
+    content:"";position:absolute;inset:14%;transform:rotate(7.5deg);
+    background:inherit;mask:radial-gradient(circle,transparent 20%,#000 30%,transparent 66%);
+  }
+  .year-burst:nth-of-type(2){left:94%;top:8%;width:17%;color:var(--accent);opacity:.56}
+  .year-burst:nth-of-type(3){left:111%;top:53%;width:21%;opacity:.58}
+  @media(min-width:768px) and (max-width:1220px){
+    .year-engraving {left:-17.5%;top:51%;font-size:2.9vw}
+    .year-burst {left:98%;width:28%}
+    .year-burst:nth-of-type(3){left:106%;width:18%}
+  }
+  @media(max-width:767px){
+    [data-couverture="new-year"] .portrait-stage::before {background:var(--land)}
+    .year-engraving {left:-31%;top:46%;font-size:min(7.85vw,37px);-webkit-text-stroke-width:.028em}
+    .year-burst {left:105%;top:25%;width:42%}
+    .year-burst:nth-of-type(2){left:99%;top:6%;width:23%}
+    .year-burst:nth-of-type(3){left:117%;top:61%;width:26%}
+  }
+  :is([data-couverture="doctors-day"],[data-couverture="christmas"],[data-couverture="bastille"]) .portrait-stage::before {
+    left:48%; top:54%; width:205%; opacity:.48;
+  }
+  [data-couverture="doctors-day"] .portrait-stage::before {--speed:2s}
+  /* Reserve extra room below the hero only, never shift its centred grid. */
+  @media(min-width:768px) and (max-width:1150px){
+    [data-couverture] .hero {padding-bottom:18px}
+  }
+  .couverture-caption-wrap {
+    position:absolute; z-index:4; top:calc(100% + 22px); left:50%;
+    transform:translateX(-50%); width:max-content; max-width:min(360px,92vw); text-align:center;
+  }
+  .couverture-trigger {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--muted);
+    padding:6px 13px; font-size:.81rem; line-height:1.4; font-weight:580; min-height:34px;
+    background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(8px);
+    border:1px solid var(--line); border-radius:999px;
+  }
+  .couverture-trigger:is(:hover,:focus-visible,[aria-expanded=true]){border-color:var(--bright);color:var(--ink)}
+  .couverture-diamond,.note-date {color:var(--bright)}
+  .info-cue,.note-links a {color:var(--accent);font-weight:680;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent),transparent 55%);white-space:nowrap}
+  .cultural-note {
+    position:absolute; right:calc(50% + min(10vw,138px)); bottom:calc(100% + 9px);
+    width:min(354px,90vw); padding:17px 19px 10px; text-align:left; font-size:.92rem;
+    color:var(--text); background:var(--paper); line-height:1.55; border:1px solid var(--line);
+    border-top:2px solid var(--bright); border-radius:12px; box-shadow:0 12px 40px #091c3630;
+  }
+  .note-date {font-size:.77rem; font-weight:690; letter-spacing:.025em}
+  .cultural-note h2 {margin-top:5px;font:600 1.32rem/1.2 Editorial,Georgia,serif;letter-spacing:-.02em}
+  .other-language {color:var(--muted);font-size:.87rem;font-weight:595;margin-top:3px}
+  .note-body {margin:10px 0 12px}
+  .note-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 13px;font-size:.81rem;border-top:1px solid var(--line);padding-top:5px}
+  .note-close {margin-left:auto;color:var(--ink);font-weight:680;padding:6px 0 6px 6px}
+  .note-links a {padding-block:5px}
+  @media(min-width:768px) and (max-width:1150px){
+    :is([data-couverture="bastille"],[data-couverture="christmas"],[data-couverture="doctors-day"]) .portrait-stage::before {left:47%;width:176%;top:57%}
+    .couverture-caption-wrap{max-width:37vw}
+    .couverture-trigger{gap:5px;padding-inline:9px}
+  }
+  @media(min-width:1151px) and (max-width:1220px){
+    :is([data-couverture="bastille"],[data-couverture="christmas"],[data-couverture="doctors-day"]) .portrait-stage::before {left:49%;width:187%}
+  }
+  @media(max-width:767px){
+    [data-couverture] .hero-inner{gap:85px}
+    :is([data-couverture="doctors-day"],[data-couverture="christmas"],[data-couverture="bastille"]) .portrait-stage::before {left:50%;top:40%;width:230%}
+    .couverture-caption-wrap{top:calc(100% + 17px)}
+    .couverture-trigger{gap:5px;padding:8px 10px;min-height:38px}
+    .cultural-note{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:calc(100% + 8px)}
+  }
+  @media(max-width:360px) {
+    .couverture-trigger{font-size:.77rem;gap:4px;padding-inline:8px}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-couverture="kings"] .hero::before{animation:drum-turn 3s ease-out both}
+  .year-engraving {animation:ink-in 2.5s ease-out both}
+  .year-burst {animation:year-radiance 2.5s ease-out both}
+  :is([data-couverture="new-year"],[data-couverture="bastille"],[data-couverture="christmas"],[data-couverture="doctors-day"],[data-couverture="tet"]) .portrait-stage::before{animation:var(--reveal) var(--speed) ease-out both}
+}
+@media(prefers-reduced-motion:reduce){.season-motion{display:none}}
+@media print{[data-season-art],.year-art,.couverture-caption-wrap,.season-motion,.portrait-stage::before,.hero::before{display:none!important}}
+@keyframes year-radiance{from{opacity:0;transform:scale(.3)}55%{transform:scale(1.05)}to{transform:scale(1)}}
+@keyframes drum-turn{from{opacity:0;transform:translate(-50%,-50%) rotate(-4deg)}}
+@keyframes ink-in{from{opacity:0}}
+@media screen {
+  [data-season-art]{position:absolute;pointer-events:none;user-select:none;z-index:-1}
+  :root:is([data-couverture="kings"],[data-couverture="national-day"],[data-couverture="reunion"]) .portrait-stage::before{visibility:visible}
+  [data-couverture] .portrait-stage {--left-air:46%;--right-air:35%}
+  /* Plate II, band 6. Keep one continuous unrolled strip behind the arch. */
+  [data-couverture="kings"] .portrait-stage::before{
+    left:calc(-1 * var(--left-air));top:75%;transform:none;
+    width:calc(100% + var(--left-air) + var(--right-air));
+    height:16%;aspect-ratio:auto;opacity:.72;
+    mask:var(--hero-mask) 97% center / auto 100% no-repeat;
+    background:linear-gradient(90deg,transparent 0,var(--bright) 3%,var(--accent) 45%,var(--bright) 97%,transparent);
+  }
+  .lac-flock{left:100%;top:12%;width:var(--right-air);height:57%}
+  .lac-flock i{
+    position:absolute;width:72%;aspect-ratio:271/113;left:-9%;top:1%;opacity:.8;
+    mask:url("cover-lac.webp") center/contain no-repeat;background:var(--bright)
+  }
+  .lac-flock i:nth-child(2){left:28%;top:31%;width:68%}
+  .lac-flock i:nth-child(3){left:12%;top:64%;width:59%}
+  /* Keep the flag on its flagpole while the illustration moves. */
+  [data-couverture="national-day"] .portrait-stage::before{
+    left:calc(-1 * var(--left-air));top:56%;transform:translateY(-50%);
+    width:calc(var(--left-air) - 5%);aspect-ratio:430/480;opacity:.72;
+  }
+  .flag-tower,.tank-unit{color:var(--bright)}
+  .flag-tower::before,.tank-unit::before{
+    content:"";position:absolute;inset:0;background:currentColor;opacity:.72;
+    mask:var(--art) center/contain no-repeat
+  }
+  .flag-tower{
+    --art:url("cover-flag-tower.webp");left:96%;width:calc(var(--right-air) + 6%);
+    aspect-ratio:560/580;top:57%;transform:translateY(-50%);
+  }
+  .silk {
+    display:block;position:absolute;left:50.1%;top:6.1%;width:20%;aspect-ratio:3/2;
+    transform-origin:left center;background:#C81E24;
+    clip-path:polygon(0 1%,22% 0,48% 6%,72% 5%,100% 0,100% 94%,75% 100%,49% 98%,24% 93%,0 95%)
+  }
+  .silk::before {content:"";position:absolute;top:20%;left:30%;width:40%;aspect-ratio:1;
+    background:#F2C94C;clip-path:polygon(50% 0,61.2% 34.55%,97.55% 34.55%,68.16% 55.9%,79.39% 90.45%,50% 69.1%,20.61% 90.45%,31.84% 55.9%,2.45% 34.55%,38.8% 34.55%)}
+  .silk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#40181730,transparent 28% 66%,#fff2 78%,transparent)}
+  [data-couverture="reunion"] .portrait-stage::before{
+    left:97%;top:55%;transform:translateY(-50%);width:calc(var(--right-air) + 4%);aspect-ratio:665/792;opacity:.62
+  }
+  .tank-unit{
+    --art:url("cover-tank.webp");width:calc(var(--left-air) + 1%);right:100%;top:55%;
+    aspect-ratio:580/358;color:var(--accent)
+  }
+  .tank-unit .silk{left:auto;right:45.7%;top:10%;width:18%;transform-origin:right center;background:linear-gradient(#b7282e 50%,#17649d 50%)}
+  /* Tết. Split the two prints visually, keeping the approved animal and peach in one mask. */
+  [data-couverture="tet"] .portrait-stage::before{
+    left:-44%;top:26%;width:174%;aspect-ratio:2;opacity:.72;
+    transform:none;clip-path:inset(0 60% 0 0);background:var(--accent);
+  }
+  .peach{
+    width:143%;right:-35%;top:16%;aspect-ratio:2;opacity:.8;
+    mask:var(--hero-mask) center / contain no-repeat;clip-path:inset(0 0 0 60%);
+    background:var(--bright);
+  }
+  .tet-scroll{
+    top:14%;right:104.5%;width:12.5%;height:30%;color:#fff3cb;background:#9E2228;
+    border:1px solid #956333;outline:1px solid #cfa167;outline-offset:-3px;
+    display:grid;place-content:center;text-align:center;gap:3px;
+    font:600 italic min(1.05vw,15px)/1.16 Editorial,Georgia,serif;
+    box-shadow:0 3px 6px #55230e15
+  }
+  .tet-scroll::before,.tet-scroll::after{
+    content:"";position:absolute;left:-8%;width:116%;height:3px;
+    background:linear-gradient(#cda474,#815029);border-radius:1px
+  }
+  .tet-scroll::before{top:-3px}.tet-scroll::after{bottom:-3px}
+  .mai{width:calc(var(--right-air) + 1%);aspect-ratio:1005/841;left:98%;top:56%;
+    mask:url("cover-mai.webp") center/contain no-repeat;background:var(--bright);opacity:.83}
+  .tet-sparks,.french-sparks{inset:0;color:var(--bright)}
+  .tet-sparks .year-burst{width:27%;top:0;left:88%;opacity:.85}
+  .tet-sparks .year-burst:nth-of-type(2){width:17%;top:11%;left:115%;color:var(--bright)}
+  .french-sparks .year-burst{left:99%;top:9%;width:30%;opacity:.54}
+  .french-sparks .year-burst:nth-of-type(2){left:-17%;top:14%;width:24%;opacity:.53}
+  .french-sparks .year-burst:nth-of-type(3){left:111%;top:0;width:17%;opacity:.52}
+  .noel-cap{
+    left:68%;top:7%;width:34%;z-index:2;aspect-ratio:750/575;
+    transform-origin:41% 86%;transform:translateY(-86%) rotate(20deg);
+    background:url("cover-noel.webp") center/contain no-repeat
+  }
+  .season-motion{inset:0;overflow:visible}
+  .season-motion i{position:absolute;display:block}
+  [data-couverture="tet"] .season-motion i {
+    width:6px;height:10px;border-radius:90% 15%;background:#c66c63
+  }
+  [data-couverture="tet"] .season-motion i:nth-child(even){background:#d6a035}
+  [data-couverture="christmas"] .hero>.season-motion {z-index:3;overflow:hidden}
+  [data-couverture="christmas"] .season-motion i{
+    width:var(--size);height:var(--size);border-radius:50%;background:#fff;
+    box-shadow:0 0 2px 1px #6386a950,0 0 6px #fff
+  }
+  @media(min-width:768px) and (max-width:1220px){
+    [data-couverture] .portrait-stage {--left-air:31%;--right-air:26%}
+    [data-couverture="kings"] .portrait-stage::before{height:13%;top:77%}
+    [data-couverture="tet"] .portrait-stage::before{width:119%;left:-31%;top:38%}
+    .tet-scroll{top:19%;right:104%;width:14.5%;height:29%;font-size:1.26vw;gap:1px}
+    .peach{width:114%;right:-26%;top:20%}
+    .tet-sparks .year-burst:nth-of-type(2){left:109%;top:12%;width:15%}
+    .tank-unit{top:60%}
+    .flag-tower{left:98%}
+    .silk{width:24%}.tank-unit .silk{width:21%}
+    .french-sparks .year-burst:nth-of-type(2){left:-12%;top:7%}
+  }
+  @media(max-width:767px){
+    [data-couverture] .portrait-stage {--left-air:53%;--right-air:53%}
+    [data-couverture="kings"] .portrait-stage::before{height:17%;top:73%;opacity:.83}
+    .lac-flock{left:104%;top:10%}
+    .lac-flock i:nth-child(2){left:18%}
+    [data-couverture="tet"] .portrait-stage::before{width:199%;left:-52%;top:23%}
+    .tet-scroll{top:7%;right:116%;width:21%;height:34%;gap:1px;font-size:min(2.85vw,13px)}
+    .peach{width:174%;right:-52%;top:12%}
+    .mai{left:101%;width:50%;top:59%}
+    .tet-sparks .year-burst{left:95%;width:31%}
+    .tet-sparks .year-burst:nth-of-type(2){left:128%;top:9%;width:21%}
+    .french-sparks .year-burst{left:108%;top:0}
+    .french-sparks .year-burst:nth-of-type(2){left:-35%;top:2%;width:37%}
+    .french-sparks .year-burst:nth-of-type(3){left:132%;top:15%;width:21%}
+    .noel-cap{width:37%;left:66%;top:8%}
+    .flag-tower{width:54%;left:99%}
+    .silk{width:23%}
+    .tank-unit{right:102%;width:51%}
+    .tank-unit .silk{width:21%;top:9%}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-couverture="kings"] .portrait-stage::before{animation:procession 3s ease-out both}
+  .lac-flock{animation:glide 3s ease-out both}
+  .silk{animation:wave 2.5s ease-in-out both}
+  .tank-unit .silk{animation-duration:2s}
+  .peach{animation:ink-in 2.5s ease-out both}
+  .tank-unit{animation:advance 2s ease-out both}
+  .noel-cap{animation:cap-in 1.65s ease-out both}
+  [data-couverture="christmas"] .season-motion i {animation:drift 3.8s ease-out both}
+  [data-couverture="tet"] .season-motion i {animation:petals 2.9s ease-out both}
+}
+@keyframes wave{0%,100%{transform:none}33%{transform:skewY(-7deg) scaleX(.90)}68%{transform:skewY(5deg) scaleX(.96)}}
+@keyframes procession{from{transform:translateX(-2.2%);opacity:0}}
+@keyframes glide{from{transform:translate(-14%,5%);opacity:0}}
+@keyframes advance{from{transform:translateX(-10%);opacity:.08}}
+@keyframes cap-in{0%{opacity:0;transform:translateY(-104%) rotate(14deg)}55%{transform:translateY(-81%) rotate(23deg)}}
+@keyframes drift{0%,100%{opacity:0}18%,60%{opacity:.83}100%{transform:translate(var(--shift),min(435px,70vh))}}
+@keyframes petals{0%,100%{opacity:0}22%,57%{opacity:.69}100%{transform:translate(var(--shift),min(270px,46vw)) rotate(178deg)}}
+
+/* Two staggered bursts behind the arch. The final state is the approved still. */
+.fireworks{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .fireworks{
+    display:block;inset:0;color:var(--bright);
+    --glint:color-mix(in srgb,var(--bright) 66%,#e4ad43);
+  }
+  .firework{
+    --start:0ms;position:absolute;left:112%;top:14%;
+    font-size:clamp(3px,.41vw,6px);
+    animation:spark-fall 1.65s ease-in both;
+    animation-delay:var(--start)
+  }
+  .firework + .firework{--start:750ms;left:-9%;top:7%;font-size:clamp(2.5px,.34vw,5px)}
+  [data-couverture="tet"] .firework{left:102%;top:11%}
+  [data-couverture="tet"] .firework + .firework{left:122%;top:19%}
+  .firework::before{
+    content:"";position:absolute;left:-1px;bottom:0;width:2px;height:7em;
+    background:linear-gradient(var(--glint),transparent);
+    animation:spark-rise .42s ease-out var(--start) both
+  }
+  .firework i{
+    position:absolute;top:0;left:-1px;width:2px;height:2.5em;border-radius:4px;
+    background:linear-gradient(currentColor,transparent);transform-origin:top;
+    animation:spark-bloom 1.22s cubic-bezier(.12,.65,.25,1) calc(var(--start) + .36s) both
+  }
+  .firework i::before{
+    content:"";position:absolute;inset:-1px -1px auto;height:4px;
+    background:currentColor;border-radius:50%;box-shadow:0 0 5px currentColor
+  }
+  .firework i:nth-child(odd){color:var(--glint);height:1.75em}
+  .firework i:nth-child(4n){color:var(--accent)}
+  [data-couverture="bastille"] .firework i:nth-child(5n){color:#ba5361}
+  @media(min-width:768px) and (max-width:1220px){
+    .firework{left:108%;font-size:.39vw}
+    .firework + .firework{left:-3%;font-size:.32vw}
+    [data-couverture="tet"] .firework + .firework{left:114%}
+  }
+  @media(max-width:767px){
+    .firework{left:123%;top:16%;font-size:min(.94vw,4.4px)}
+    .firework + .firework{left:-20%;top:12%;font-size:min(.82vw,3.8px)}
+    [data-couverture="tet"] .firework + .firework{left:133%;top:17%}
+  }
+}
+@keyframes spark-rise{
+  0%{opacity:0;transform:translateY(12em) scaleY(.4)}
+  50%{opacity:.88}
+  100%{opacity:0;transform:translateY(0)}
+}
+@keyframes spark-bloom{
+  0%{opacity:0;transform:rotate(var(--angle)) translateY(-.1em) scale(.15)}
+  14%{opacity:1}
+  45%{opacity:1;transform:rotate(var(--angle)) translateY(calc(var(--reach) * .88)) scale(1)}
+  100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--reach)) scale(.35)}
+}
+@keyframes spark-fall{
+  0%,35%{transform:translateY(0)}
+  100%{transform:translateY(2.4em)}
+}
