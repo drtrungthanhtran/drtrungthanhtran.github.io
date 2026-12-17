@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     themeSwitch.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#081627' : '#f7fbff';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#101d2b' : '#fbfaf7';
   }
 
   setTheme(root.dataset.theme === 'dark');
@@ -78,8 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
       play(target);
     }
   }, { threshold: 0.5 }) : null;
-  for (const card of document.querySelectorAll('.portrait-stage, .research-item')) {
-    const art = card.matches('.portrait-stage') ? card : card.querySelector('.illustration');
+  for (const card of document.querySelectorAll('.research-item')) {
+    const art = card.querySelector('.illustration');
     reveal?.observe(art);
     card.addEventListener('pointerenter', () => play(art));
     const summary = card.querySelector('summary');
