@@ -161,19 +161,19 @@
     movie.muted=true;
     movie.playsInline=true;
     movie.preload='none';
-    canvas.width=344;
-    canvas.height=216;
+    canvas.width=324;
+    canvas.height=288;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     let raf=0,last=-1,colors,palette;
     function tintFrame(){
       palette=document.documentElement.dataset.theme;
       const style=getComputedStyle(canvas);
-      const tint=ctx.createLinearGradient(90,216,260,32);
+      const tint=ctx.createLinearGradient(35,230,212,90);
       tint.addColorStop(0,style.getPropertyValue('--accent').trim());
       tint.addColorStop(1,style.getPropertyValue('--bright').trim());
-      ctx.fillStyle=tint;ctx.fillRect(0,0,344,216);
-      colors=ctx.getImageData(0,0,344,216).data;
-      ctx.clearRect(0,0,344,216);
+      ctx.fillStyle=tint;ctx.fillRect(0,0,324,288);
+      colors=ctx.getImageData(0,0,324,288).data;
+      ctx.clearRect(0,0,324,288);
     }
     function draw(){
       if(movie.paused||movie.ended||signal.aborted)return;
@@ -182,7 +182,7 @@
       last=Math.floor(movie.currentTime*24);
       if(!colors||palette!==document.documentElement.dataset.theme)tintFrame();
       ctx.drawImage(movie,0,0);
-      const frame=ctx.getImageData(0,0,344,216),data=frame.data;
+      const frame=ctx.getImageData(0,0,324,288),data=frame.data;
       // Use luminance for transparency so the page remains visible around the engraving.
       for(let i=0;i<data.length;i+=4){
         data[i+3]=data[i]<8?0:data[i];
@@ -193,7 +193,7 @@
     function stop(){
       cancelAnimationFrame(raf);
       movie.pause();
-      ctx.clearRect(0,0,344,216);
+      ctx.clearRect(0,0,324,288);
     }
     movie.onended=stop;
     signal.addEventListener('abort',()=>{stop();movie.removeAttribute('src');movie.load()},{once:true});
@@ -261,7 +261,7 @@
       if(e.target.closest('.couverture-caption-wrap,a,button'))return false;
       const copy=e.target.closest('.hero-copy');
       if(copy){
-        if(e.target!==copy)return false;
+        if(e.target!==copy&&!(id==='m0617'&&e.target.matches('.hero-actions,.academic-links')))return false;
         // Only a visible motif in the empty grid gutter can respond here.
         return [...stage.querySelectorAll('.print-left,.tank-unit,.year-engraving,.peach,.corner')].some(n=>{
           const b=n.getBoundingClientRect();
