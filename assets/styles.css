@@ -821,3 +821,42 @@ h1::after,.research-item summary::after{content:none}
   .publication-list li, .application-list li, .education-list li, .background-item, .research-item, .research-tool, .hero { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+
+/* Seasonal greetings. The band leaves the viewport with the profile. */
+#occasion {
+  --field:#163453; --thread:#e7bf84; --letter:#fffaf0;
+  color:var(--letter);
+  background:radial-gradient(ellipse at 50% 140%,#ffffff0d,transparent 70%), var(--field);
+  border-bottom:1px solid #0001;
+}
+#occasion[data-event="christmas"] { --field:#15463e; --thread:#ffe0a2; }
+#occasion[data-event="tet"] { --field:#892338; --thread:#ffda8b; }
+#occasion[data-event="vietnam"] { --field:#a21829; --thread:#ffe16a; }
+#occasion[data-event="kings"] { --field:#552d25; --thread:#f7ce8c; }
+#occasion[data-event="culture"] { --field:#164f56; --thread:#f3cd95; }
+#occasion[data-event="easter"] { --field:#494166; --thread:#f7d8ac; }
+#occasion[data-event="reunion"] { --field:#782634; --thread:#ffda95; }
+#occasion[data-event="france"] { --field:#142e57; --thread:#fff7e1; border-image:linear-gradient(to right,#2856a3 33.33%,#fff 33.33% 66.66%,#e34552 66.66%) 1; border-bottom-width:3px; }
+.occasion-inner { max-width:1100px; margin:auto; padding:9px 22px; display:flex; gap:15px; align-items:center; justify-content:center; }
+.occasion-inner::before,.occasion-inner::after {
+  content:""; height:12px; flex:1; max-width:215px;
+  background:radial-gradient(circle at calc(100% - 5px) 50%,var(--thread) 2px,transparent 2.6px),
+    linear-gradient(90deg,transparent,var(--thread)) left center / calc(100% - 16px) 1px no-repeat;
+  opacity:.72;
+}
+.occasion-inner::after { transform:scaleX(-1); }
+.occasion-inner svg { width:56px; height:56px; color:var(--thread); stroke-width:1.9; }
+.occasion-inner span { display:block; font-size:.78rem; font-weight:710; color:var(--thread); letter-spacing:.075em; text-transform:uppercase; }
+.occasion-inner strong { display:block; font:560 clamp(1.13rem,1.67vw,1.5rem)/1.22 Editorial,Georgia,serif; text-wrap:balance; }
+@media(max-width:720px){
+  .occasion-inner{padding:9px 16px;gap:10px}
+  .occasion-inner::before,.occasion-inner::after{display:none}
+  .occasion-inner svg{width:45px;height:45px}
+  .occasion-inner span{font-size:.72rem}
+  .occasion-inner strong{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .occasion-inner svg { animation:unveil .85s ease-out; }
+  @keyframes unveil { from {opacity:0;transform:translateY(3px)} }
+}
+@media print { #occasion{display:none} }
