@@ -424,15 +424,15 @@
     background-attachment:fixed
   }
   [data-mark="m0828"] .hero{
-    background:linear-gradient(90deg,#0001047a 0%,#01020568 37%,transparent 55%),
-      radial-gradient(ellipse at var(--sky-x) 35%,transparent 1%,#0002 27%,#0006 87%),
+    background:linear-gradient(90deg,#00010452 0%,#01020545 37%,transparent 55%),
+      radial-gradient(ellipse at var(--sky-x) 35%,transparent 1%,#0001 27%,#0004 87%),
       var(--mark-mask) var(--sky-x) center / auto 100% repeat-x;
   }
   [data-mark="m0828"][data-theme="dark"] .hero{background-color:#010203;background-blend-mode:normal,normal,luminosity}
   [data-mark="m0828"] .hero::before,[data-mark="m0828"] .portrait-stage::before{display:none}
   [data-mark="m0828"] .portrait-stage::after{border-color:#f6cb90bf;box-shadow:0 0 32px #9dcaff22,0 0 4px #f4cb9c50}
   [data-mark="m0828"] .portrait-frame{box-shadow:0 0 0 1px #fff3da70,0 14px 36px #0005}
-  [data-mark="m0828"] :is(.hero-copy,.profile-links){text-shadow:0 1px 5px #030c1e}
+  [data-mark="m0828"] :is(.hero-copy,.profile-links){text-shadow:0 1px 4px #010309,0 0 10px #020613cc}
   [data-mark="m0828"] .button{text-shadow:none;background-color:var(--paper)}
   [data-mark="m0828"] .button-primary{background:var(--button);color:var(--on-button)}
   [data-mark="m0828"] :is(.publications-section,.ip-section,.contact-section,.site-footer){background:#03060994}
@@ -448,13 +448,21 @@
     opacity:0
   }
   @media(max-width:767px){
-    :root[data-mark="m0828"]{--sky-x:86%}
-    [data-mark="m0828"] .hero{
-      background:linear-gradient(transparent 230px,var(--paper) 409px),
-      radial-gradient(ellipse 65% 205px at 86% 123px,transparent 5%,#0002 62%,#0004),
-      var(--mark-mask) calc(50% + 36vw) top / auto 355px repeat-x;
+    :root[data-mark="m0828"]{
+      /* Keep the same angular scale along both axes. Anchor the horizon to the arch. */
+      --sky-offset:min(36vw,167px);
+      --sky-x:calc(50% + var(--sky-offset));
+      --sky-height:min(133vw,617px);
+      --horizon:calc(50px + min(52.2222vw,242.2222px));
+      --sky-top:calc(var(--horizon) - var(--sky-height) * 591 / 846);
+      --star-y:calc(var(--horizon) - var(--sky-height) * 298 / 846);
     }
-    [data-mark="m0828"] .glow{top:123px;width:75px;height:75px}
+    [data-mark="m0828"] .hero{
+      background:linear-gradient(transparent calc(var(--horizon) - 16px),var(--paper) calc(var(--horizon) + 125px)),
+      radial-gradient(ellipse 66% 210px at var(--sky-x) var(--star-y),transparent 5%,#0001 60%,#0002),
+      var(--mark-mask) calc(50% + var(--sky-offset)) var(--sky-top) / auto var(--sky-height) repeat-x;
+    }
+    [data-mark="m0828"] .glow{top:var(--star-y);width:75px;height:75px}
   }
 }
 @media screen and (prefers-reduced-motion:no-preference){
