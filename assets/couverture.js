@@ -3,6 +3,11 @@
   const vi=document.documentElement.lang==='vi';
   const text=(en,vn)=>vi?vn:en;
   const greetings={
+    'womens-day':{
+      name:["International Women's Day",'Chúc mừng 8/3'],
+      body:['Warm wishes to the women I work with in medicine and research, and to all the women dear to me. May you find joy in your work and time for the people and pursuits you love.',
+            'Kính chúc các nữ đồng nghiệp, các bác sĩ, nhà khoa học và những người phụ nữ tôi trân quý luôn mạnh khỏe, tìm thấy niềm vui trong công việc và có thời gian cho những điều mình yêu thích.']
+    },
     christmas:{
       name:["Season's Greetings",'Chúc mừng Giáng sinh'],
       body:['To my colleagues, teachers and patients, I wish you a peaceful Christmas and time with those you love.',
@@ -20,6 +25,18 @@
     }
   };
   const notes={
+    'vn-womens-day':{
+      name:["Vietnamese Women's Day",'Ngày Phụ nữ Việt Nam'], date:['20 October','20 tháng 10'],
+      body:["Alongside International Women’s Day in March, Vietnam honours women on 20 October, the founding anniversary of the Vietnam Women’s Union. It is a day to thank the women who shape our families, workplaces and communities.",
+        'Bên cạnh ngày Quốc tế Phụ nữ 8/3, Việt Nam dành ngày 20/10, ngày kỷ niệm thành lập Hội Liên hiệp Phụ nữ Việt Nam, để tôn vinh phụ nữ. Đây cũng là dịp để chúng ta nói lời cảm ơn những người phụ nữ trong gia đình, nơi làm việc và cộng đồng.'],
+      links:[[text('Vietnam Women’s Union','Hội LHPN Việt Nam'),'https://www.hoilhpn.org.vn/vi_VN/web/guest/tin-chi-tiet/-/chi-tiet/bo-tem-ky-niem-80-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-viet-nam-20-10-1930--14700-2.html']]
+    },
+    'teachers-day':{
+      name:["Vietnamese Teachers' Day",'Ngày Nhà giáo Việt Nam'], date:['20 November','20 tháng 11'],
+      body:['On Teachers’ Day, students across Vietnam thank their teachers in the spirit of tôn sư trọng đạo, a tradition of respect for teachers and learning. As a lecturer in surgery, I am grateful to my mentors in Vietnam and France for teaching me how to care for patients and guide the next generation.',
+        'Ngày 20/11 là dịp để các thế hệ học trò bày tỏ lòng biết ơn thầy cô theo truyền thống tôn sư trọng đạo. Là giảng viên Bộ môn Ngoại, tôi xin tri ân các thầy cô ở Việt Nam và Pháp đã dạy tôi cách chăm sóc người bệnh và dìu dắt sinh viên.'],
+      links:[[text('Government News','Báo Chính phủ'),'https://baochinhphu.vn/ngay-20-11-uong-nuoc-nho-nguon-102110069.htm']]
+    },
     tet:{
       name:['Vietnamese Lunar New Year','Tết Nguyên Đán'], date:['First day of the lunar year','Mùng 1 tháng Giêng'],
       body:['At Tết, families gather to honour ancestors and welcome spring. Peach blossoms in the north and yellow mai blossoms in the south welcome the new year. The zodiac animal recalls the woodblock prints of Đông Hồ.',
@@ -78,10 +95,9 @@
   }
   // The short-lived sparks are separate from the permanent engraved rays.
   function fireworks(stage,id){
-    if(!['new-year','tet','reunion','bastille','national-day'].includes(id) ||
-       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!['new-year','tet','reunion','bastille','national-day'].includes(id)) return;
     const sky=decoration(stage,'fireworks');
-    for(let i=0;i<2;i++){
+    for(let i=0;i<3;i++){
       const bloom=element('span','firework');
       for(let j=0;j<20;j++){
         const spark=element('i','');
@@ -91,12 +107,12 @@
       }
       sky.append(bloom);
     }
-    sky.lastElementChild.addEventListener('animationend',e=>{
-      if(e.animationName==='spark-fall') sky.remove();
-    });
   }
   function decorate(stage,id){
-    if(id==='kings'){
+    if(['womens-day','vn-womens-day','teachers-day'].includes(id)){
+      decoration(stage,'print-left');
+      decoration(stage,'print-right');
+    }else if(id==='kings'){
       const birds=decoration(stage,'lac-flock');
       for(let i=0;i<3;i++) birds.append(element('i',''));
     }else if(id==='christmas'){
@@ -117,13 +133,13 @@
       for(let i=0;i<3;i++) fireworks.append(element('i','year-burst'));
     }
     const snow=id==='christmas';
-    if((!snow&&id!=='tet')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!snow&&id!=='tet'&&id!=='womens-day')return;
     const hero=stage.closest('.hero');
     const layer=decoration(snow?hero:stage,'season-motion');
-    const count=snow?(innerWidth<768?41:72):11;
+    const count=snow?(innerWidth<768?41:72):id==='tet'?11:8;
     for(let i=0;i<count;i++){
       const part=element('i','');
-      part.style.left=(snow?(i*61.803%100):104+(i*29%38))+'%';
+      part.style.left=(snow?(i*61.803%100):(id==='womens-day'&&i%2?-26:104)+(i*29%23))+'%';
       part.style.top=(snow?-18+(i*47%88):9+(i*47%28))+'%';
       part.style.setProperty('--shift',((i*37%70)-35)+'px');
       part.style.animationDelay=(i*173%600)+'ms';
@@ -136,6 +152,147 @@
     const branch='Thân Dậu Tuất Hợi Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi'.split(' ')[year%12];
     return {vi:stem+' '+branch,en:'Year of the '+animal[0].toUpperCase()+animal.slice(1)};
   }
+  function corner(stage,id){
+    if(id==="m0828"){decoration(stage.closest('.hero'),"glow");return;}
+    decoration(stage,'corner',id==='m0617'?'canvas':'div');
+  }
+  function shortFilm(canvas,src,signal){
+    const movie=document.createElement('video');
+    movie.muted=true;
+    movie.playsInline=true;
+    movie.preload='none';
+    canvas.width=344;
+    canvas.height=216;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    let raf=0,last=-1,colors,palette;
+    function tintFrame(){
+      palette=document.documentElement.dataset.theme;
+      const style=getComputedStyle(canvas);
+      const tint=ctx.createLinearGradient(90,216,260,32);
+      tint.addColorStop(0,style.getPropertyValue('--accent').trim());
+      tint.addColorStop(1,style.getPropertyValue('--bright').trim());
+      ctx.fillStyle=tint;ctx.fillRect(0,0,344,216);
+      colors=ctx.getImageData(0,0,344,216).data;
+      ctx.clearRect(0,0,344,216);
+    }
+    function draw(){
+      if(movie.paused||movie.ended||signal.aborted)return;
+      raf=requestAnimationFrame(draw);
+      if(movie.readyState<2||Math.floor(movie.currentTime*24)===last)return;
+      last=Math.floor(movie.currentTime*24);
+      if(!colors||palette!==document.documentElement.dataset.theme)tintFrame();
+      ctx.drawImage(movie,0,0);
+      const frame=ctx.getImageData(0,0,344,216),data=frame.data;
+      // Use luminance for transparency so the page remains visible around the engraving.
+      for(let i=0;i<data.length;i+=4){
+        data[i+3]=data[i]<8?0:data[i];
+        data[i]=colors[i];data[i+1]=colors[i+1];data[i+2]=colors[i+2];
+      }
+      ctx.putImageData(frame,0,0);
+    }
+    function stop(){
+      cancelAnimationFrame(raf);
+      movie.pause();
+      ctx.clearRect(0,0,344,216);
+    }
+    movie.onended=stop;
+    signal.addEventListener('abort',()=>{stop();movie.removeAttribute('src');movie.load()},{once:true});
+    return {stop,play(rate){
+      stop();
+      if(!movie.hasAttribute('src'))movie.src=src;
+      last=-1;movie.currentTime=0;movie.playbackRate=rate;
+      movie.play().then(()=>{cancelAnimationFrame(raf);draw()}).catch(()=>{});
+    }};
+  }
+  function interactions(stage,{id,mark,clip},signal){
+    const film=clip?shortFilm(stage.querySelector('canvas.corner'),clip,signal):null;
+    const hero=stage.closest('.hero'),frame=stage.querySelector('.portrait-frame');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop=matchMedia('(hover: hover) and (pointer: fine)');
+    let nextTap=0,nextHover=0,opening=0,hovering=false,ready=false;
+    const stop=()=>{
+      clearTimeout(opening);
+      film?.stop();
+      delete hero.dataset.play;
+      for(const attr of ['role','tabindex','aria-labelledby','aria-label'])frame.removeAttribute(attr);
+    };
+    signal.addEventListener('abort',stop,{once:true});
+    function play(short){
+      if(reduced.matches||signal.aborted)return;
+      clearTimeout(opening);
+      film?.play(short?3.5:1);
+      hero.dataset.play=short?'brief':'full';
+      // Restart only finite decorative animations. The flag keeps its own clock.
+      for(const a of hero.getAnimations({subtree:true})){
+        if(!a.animationName || !Number.isFinite(a.effect.getTiming().iterations))continue;
+        a.playbackRate=short?3.5:1;
+        a.currentTime=0;
+        a.play();
+      }
+    }
+    function enable(){
+      stop();
+      if(reduced.matches)return;
+      frame.tabIndex=0;
+      frame.setAttribute('role','button');
+      if(mark)frame.setAttribute('aria-labelledby','profile-name');
+      else frame.setAttribute('aria-label',text('Replay the illustration','Xem lại hiệu ứng'));
+      if(!ready){
+        hero.dataset.play='waiting';
+        opening=setTimeout(()=>{ready=true;play(false)},350);
+      }
+    }
+    if(document.readyState==='complete')enable();
+    else {
+      hero.dataset.play='waiting';
+      window.addEventListener('load',enable,{signal,once:true});
+    }
+    reduced.addEventListener('change',()=>{ready=true;enable()},{signal});
+    function replay(){
+      const now=performance.now();
+      if(now<nextTap||reduced.matches)return;
+      ready=true;
+      nextTap=now+1000;
+      nextHover=Math.max(nextHover,now+5500);
+      play(false);
+    }
+    // Test coordinates without an overlay. A native click leaves vertical swipes alone.
+    function hit(e){
+      if(e.target.closest('.couverture-caption-wrap,a,button'))return false;
+      const copy=e.target.closest('.hero-copy');
+      if(copy){
+        if(e.target!==copy)return false;
+        // Only a visible motif in the empty grid gutter can respond here.
+        return [...stage.querySelectorAll('.print-left,.tank-unit,.year-engraving,.peach,.corner')].some(n=>{
+          const b=n.getBoundingClientRect();
+          return e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom;
+        });
+      }
+      const r=stage.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      if(x>=0&&x<=1&&y>=0&&y<=1)return true;
+      if(!mark && x>=-.59&&x<=1.56&&y>=-.14&&y<=1.02)return true;
+      return [...hero.querySelectorAll('.corner,.glow')].some(n=>{
+        const b=n.getBoundingClientRect();
+        return e.clientX>=b.left-6&&e.clientX<=b.right+6&&e.clientY>=b.top-6&&e.clientY<=b.bottom+6;
+      });
+    }
+    hero.addEventListener('click',e=>{if(hit(e))replay()},{signal});
+    frame.addEventListener('keydown',e=>{
+      if(!e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();replay()}
+    },{signal});
+    hero.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse'||!desktop.matches||reduced.matches)return;
+      const inside=hit(e);
+      if(inside&&!hovering&&ready&&performance.now()>=nextHover){
+        const busy=hero.getAnimations({subtree:true}).some(a=>
+          a.animationName&&a.playState==='running'&&Number.isFinite(a.effect.getTiming().iterations));
+        if(!busy){nextHover=performance.now()+8000;play(true)}
+      }
+      hovering=inside;
+    },{signal,passive:true});
+    hero.addEventListener('pointerleave',()=>{hovering=false},{signal});
+  }
   let controller;
   window.renderCouverture=current=>{
     const stage=document.querySelector('.portrait-stage');
@@ -147,12 +304,19 @@
     stage.closest('.hero').querySelectorAll('.couverture-caption-wrap,[data-season-art],.year-art').forEach(n=>n.remove());
     if(!current) return;
     const {id,year,animal}=current;
+    controller=new AbortController();
+    if(current.mark){
+      corner(stage,id);
+      interactions(stage,current,controller.signal);
+      return;
+    }
     const greeting=greetings[id];
     const {name,date,body,links=[]}=greeting || notes[id];
     const label=text(...name)+(id==='new-year'?' '+year:'');
     if(id==='new-year') newYearArt(stage,year);
     else decorate(stage,id);
     fireworks(stage,id);
+    interactions(stage,current,controller.signal);
     const wrap=element('div','couverture-caption-wrap');
     wrap.setAttribute('data-nosnippet','');
     const trigger=element('button','couverture-trigger');
@@ -202,7 +366,6 @@
     wrap.append(trigger,card);
     stage.append(wrap);
 
-    controller=new AbortController();
     const options={signal:controller.signal};
     let pinned=false,leave,quietUntil=0;
     function show(open){

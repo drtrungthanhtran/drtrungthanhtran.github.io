@@ -3,7 +3,7 @@
 @media screen {
   [data-couverture] .portrait-stage {z-index:2}
   [data-couverture] .portrait-stage::before {
-    --speed:2.5s; --reveal:ink-in;
+    --speed:5.4s; --reveal:ink-in;
     background:linear-gradient(120deg,var(--accent),var(--bright));
     opacity:.52;
   }
@@ -49,7 +49,7 @@
   :is([data-couverture="doctors-day"],[data-couverture="christmas"],[data-couverture="bastille"]) .portrait-stage::before {
     left:48%; top:54%; width:205%; opacity:.48;
   }
-  [data-couverture="doctors-day"] .portrait-stage::before {--speed:2s}
+  [data-couverture="doctors-day"] .portrait-stage::before {--speed:5.4s}
   /* Reserve extra room below the hero only, never shift its centred grid. */
   @media(min-width:768px) and (max-width:1150px){
     [data-couverture] .hero {padding-bottom:18px}
@@ -100,9 +100,9 @@
   }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  [data-couverture="kings"] .hero::before{animation:drum-turn 3s ease-out both}
-  .year-engraving {animation:ink-in 2.5s ease-out both}
-  .year-burst {animation:year-radiance 2.5s ease-out both}
+  [data-couverture="kings"] .hero::before{animation:drum-turn 5.5s ease-out both}
+  .year-engraving {animation:ink-in 5.3s ease-out both}
+  .year-burst {animation:year-radiance 5.3s ease-out both}
   :is([data-couverture="new-year"],[data-couverture="bastille"],[data-couverture="christmas"],[data-couverture="doctors-day"],[data-couverture="tet"]) .portrait-stage::before{animation:var(--reveal) var(--speed) ease-out both}
 }
 @media(prefers-reduced-motion:reduce){.season-motion{display:none}}
@@ -239,17 +239,16 @@
   }
 }
 @media screen and (prefers-reduced-motion:no-preference){
-  [data-couverture="kings"] .portrait-stage::before{animation:procession 3s ease-out both}
-  .lac-flock{animation:glide 3s ease-out both}
-  .silk{animation:wave 2.5s ease-in-out both}
-  .tank-unit .silk{animation-duration:2s}
-  .peach{animation:ink-in 2.5s ease-out both}
-  .tank-unit{animation:advance 2s ease-out both}
-  .noel-cap{animation:cap-in 1.65s ease-out both}
-  [data-couverture="christmas"] .season-motion i {animation:drift 3.8s ease-out both}
-  [data-couverture="tet"] .season-motion i {animation:petals 2.9s ease-out both}
+  [data-couverture="kings"] .portrait-stage::before{animation:procession 5.5s ease-out both}
+  .lac-flock{animation:glide 5.5s ease-out both}
+  .silk{animation:wave 5.6s ease-in-out infinite}
+  .peach{animation:ink-in 5.3s ease-out both}
+  .tank-unit{animation:advance 5.3s ease-out both}
+  .noel-cap{animation:cap-in 3.2s ease-out both}
+  [data-couverture="christmas"] .season-motion i {animation:drift 4.9s ease-out both}
+  [data-couverture="tet"] .season-motion i {animation:petals 4.9s ease-out both}
 }
-@keyframes wave{0%,100%{transform:none}33%{transform:skewY(-7deg) scaleX(.90)}68%{transform:skewY(5deg) scaleX(.96)}}
+@keyframes wave{0%,100%{transform:none}33%{transform:skewY(-3deg) scaleX(.96)}68%{transform:skewY(2.5deg) scaleX(.98)}}
 @keyframes procession{from{transform:translateX(-2.2%);opacity:0}}
 @keyframes glide{from{transform:translate(-14%,5%);opacity:0}}
 @keyframes advance{from{transform:translateX(-10%);opacity:.08}}
@@ -257,7 +256,7 @@
 @keyframes drift{0%,100%{opacity:0}18%,60%{opacity:.83}100%{transform:translate(var(--shift),min(435px,70vh))}}
 @keyframes petals{0%,100%{opacity:0}22%,57%{opacity:.69}100%{transform:translate(var(--shift),min(270px,46vw)) rotate(178deg)}}
 
-/* Two staggered bursts behind the arch. The final state is the approved still. */
+/* Three staggered bursts behind the arch. The final state is the approved still. */
 .fireworks{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
   .fireworks{
@@ -270,7 +269,7 @@
     animation:spark-fall 1.65s ease-in both;
     animation-delay:var(--start)
   }
-  .firework + .firework{--start:750ms;left:-9%;top:7%;font-size:clamp(2.5px,.34vw,5px)}
+  .firework + .firework{--start:1850ms;left:-9%;top:7%;font-size:clamp(2.5px,.34vw,5px)}
   [data-couverture="tet"] .firework{left:102%;top:11%}
   [data-couverture="tet"] .firework + .firework{left:122%;top:19%}
   .firework::before{
@@ -316,3 +315,131 @@
   0%,35%{transform:translateY(0)}
   100%{transform:translateY(2.4em)}
 }
+
+/* Separate plates keep the gutter clear at compact widths. */
+@media screen{
+  :is([data-couverture="womens-day"],[data-couverture="vn-womens-day"],[data-couverture="teachers-day"]) .portrait-stage::before{display:none}
+  .print-left,.print-right{
+    --plate:var(--hero-mask);
+    top:31%;aspect-ratio:1/1.26;
+    mask:var(--plate) center/contain no-repeat;
+    transform-origin:50% 92%;opacity:.92;
+    background:linear-gradient(145deg,var(--bright),var(--accent))
+  }
+  .print-left{width:calc(var(--left-air) - 6%);right:104%}
+  .print-right{width:calc(var(--right-air) - 2%);left:102%;scale:-1 1;top:29%;
+    background:linear-gradient(40deg,var(--accent),var(--bright) 72%)}
+  [data-couverture="teachers-day"] .print-left{top:38%;aspect-ratio:1}
+  [data-couverture="teachers-day"] .print-right{--plate:url("cover-rose.webp");scale:1}
+  [data-couverture="vn-womens-day"] :is(.print-left,.print-right){
+    background:linear-gradient(170deg,color-mix(in srgb,var(--bright),#b45064 57%) 18%,var(--bright) 46%,var(--accent) 89%)
+  }
+  [data-couverture="womens-day"] .season-motion i{
+    width:4px;height:4px;background:var(--bright);border-radius:50%;box-shadow:0 0 6px var(--bright)
+  }
+  .corner{
+    z-index:2;left:85%;top:12%;width:32px;height:32px;
+    transform-origin:20% 93%;translate:-12% -94%;
+  }
+  .corner::before{content:"";position:absolute;inset:0;mask:var(--mark-mask) center/contain no-repeat;
+    background:var(--bright);filter:contrast(1.1)}
+  [data-mark="m0323"] .corner{width:34px;height:34px}
+  [data-mark="m0617"] .corner{
+    top:auto;bottom:2%;left:auto;right:calc(100% + 9px);translate:none;
+    height:auto;width:clamp(96px,10.3vw,164px);aspect-ratio:344/216;opacity:0
+  }
+  @media(min-width:768px) and (max-width:1220px){
+    [data-mark="m0617"] .corner{width:9.3vw}
+  }
+  @media(max-width:767px){
+    .corner{top:13%;width:28px;height:28px}
+    [data-mark="m0323"] .corner{width:30px;height:30px}
+    [data-mark="m0617"] .corner{width:min(23vw,110px)}
+    .print-left{top:26%;width:46%;right:105%}
+    .print-right{top:23%;width:46%;left:105%}
+    [data-couverture="teachers-day"] .print-left{top:36%}
+    .couverture-caption-wrap{max-width:95vw}
+    .couverture-trigger{flex-wrap:wrap;row-gap:0}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .portrait-frame[role=button],.corner{cursor:pointer}
+  .portrait-frame[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:10px}
+  .hero[data-play=waiting] :is(.portrait-stage,.portrait-stage *, .glow, .season-motion i),
+  .hero[data-play=waiting] :is(.portrait-stage,.portrait-stage *)::before,
+  .hero[data-play=waiting]::before{animation-play-state:paused!important}
+  .hero[data-play=brief] .firework:not(:first-child){display:none}
+  .hero[data-play=brief] .season-motion i:nth-child(even){display:none}
+  .hero[data-play=brief] .firework:first-child{--start:0ms}
+  .firework:nth-child(3){--start:3800ms;left:104%;top:5%}
+  [data-couverture="tet"] .firework:nth-child(3){--start:3800ms;left:103%;top:10%}
+  .print-left,.print-right{animation:rustle 5.4s ease-in-out both}
+  .print-right{animation-delay:.15s}
+  [data-couverture="womens-day"] .season-motion i{animation:pollen 4.9s ease-out both}
+  .corner{animation:incline 5.4s ease-in-out both}
+  [data-mark="m0617"] .corner{animation:appear-then-fade 5.5s ease-in-out both}
+
+}
+@keyframes incline{0%,55%,100%{rotate:0deg}15%{rotate:-9deg}34%{rotate:4deg}}
+@keyframes rustle{0%{opacity:0;rotate:-6deg;translate:0 7px}25%{opacity:.82}42%{rotate:2deg}100%{rotate:0deg;translate:0 0}}
+@keyframes pollen{0%,100%{opacity:0}26%,56%{opacity:.82}100%{transform:translate(var(--shift),min(145px,30vw))}}
+@keyframes appear-then-fade{0%,100%{opacity:0}4%,96%{opacity:1}}
+@media screen{
+  :root[data-mark="m0828"]{
+    --ink:#fff8ec;--text:#e2ebfb;--muted:#c1d1e5;--bright:#f8cf95;--accent:#b9e2ff;
+    --paper:#020306;--wash:#080c14;--line:#3a4c67;--foot:#060911;--header:#010205f7;
+    --button:#c3e3ff;--on-button:#091831;--focus:#ffdda0;
+    --map-card:linear-gradient(130deg,#081728e8,#172b47de);--land:linear-gradient(130deg,#aaccef,#f8cf95);
+    --sky-x:calc(50% + min(7.5vw,93px));color-scheme:dark;
+  }
+  :root[data-mark="m0828"][data-theme="dark"]{
+    --paper:#000103;--wash:#060a10;--line:#30425b;--header:#000103f2;
+  }
+  [data-mark="m0828"] body{
+    background-color:var(--paper);
+    background-image:radial-gradient(ellipse at 86% 20%,#2235592a,transparent 58%),
+      radial-gradient(ellipse at 12% 80%,#3429551f,transparent 44%),
+      radial-gradient(circle at 54px 96px,#c3d6ff96 .65px,transparent 1.15px),
+      radial-gradient(circle at 9px 45px,#e6d3ac75 .55px,transparent 1px),
+      radial-gradient(circle at 21px 16px,#b5cdff52 .5px,transparent 1px);
+    background-size:cover,cover,171px 181px,103px 129px,69px 87px;
+    background-attachment:fixed
+  }
+  [data-mark="m0828"] .hero{
+    background:linear-gradient(90deg,#000104eb 0%,#010205a8 40%,transparent 55%),
+      radial-gradient(ellipse at var(--sky-x) 35%,transparent 1%,#0004 27%,#0008 87%),
+      var(--mark-mask) var(--sky-x) center / max(119%,1430px) 100% no-repeat;
+  }
+  [data-mark="m0828"][data-theme="dark"] .hero{background-color:#010203;background-blend-mode:normal,normal,luminosity}
+  [data-mark="m0828"] .hero::before,[data-mark="m0828"] .portrait-stage::before{display:none}
+  [data-mark="m0828"] .portrait-stage::after{border-color:#f6cb90bf;box-shadow:0 0 32px #9dcaff22,0 0 4px #f4cb9c50}
+  [data-mark="m0828"] .portrait-frame{box-shadow:0 0 0 1px #fff3da70,0 14px 36px #0005}
+  [data-mark="m0828"] :is(.hero-copy,.profile-links){text-shadow:0 1px 5px #030c1e}
+  [data-mark="m0828"] .button{text-shadow:none;background-color:var(--paper)}
+  [data-mark="m0828"] .button-primary{background:var(--button);color:var(--on-button)}
+  [data-mark="m0828"] :is(.publications-section,.ip-section,.contact-section,.site-footer){background:#03060994}
+  [data-mark="m0828"] .research-item{background:#0a101acc}
+  [data-mark="m0828"] .illustration{background:linear-gradient(120deg,#172e46,#203a51)}
+  [data-mark="m0828"] .network-map{--coast:#506077;--ocean:#060a10}
+  [data-mark="m0828"] .contact-section{
+    background:linear-gradient(#020306fa,#03050bde),var(--mark-mask) 50% 80% / cover
+  }
+  [data-mark="m0828"] .glow{
+    z-index:0;left:var(--sky-x);top:34.63%;translate:-50% -50%;width:116px;height:116px;
+    border-radius:50%;background:radial-gradient(#fff9cded, #ffdb8d54 13%,transparent 68%);
+    opacity:0
+  }
+  @media(max-width:767px){
+    :root[data-mark="m0828"]{--sky-x:86%}
+    [data-mark="m0828"] .hero{
+      background:linear-gradient(transparent 230px,var(--paper) 409px),
+      radial-gradient(ellipse 65% 205px at 86% 123px,transparent 5%,#0005 62%,#0009),
+      var(--mark-mask) calc(50% + 36vw) top / max(186%,760px) 355px no-repeat;
+    }
+    [data-mark="m0828"] .glow{top:123px;width:75px;height:75px}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-mark="m0828"] .glow{animation:starlight 5.5s ease-in-out both}
+}
+@keyframes starlight{0%,100%{opacity:0;scale:.55}36%{opacity:1;scale:1.28}}
