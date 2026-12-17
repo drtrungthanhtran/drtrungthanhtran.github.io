@@ -105,19 +105,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function showCountry(event) {
       clearCountry();
-      const code = event.target.dataset.country;
+      const island = event.target.dataset.island;
+      const code = island ? 'VN' : event.target.dataset.country;
       if (!code) return;
       const area = world.querySelector('path[data-country="' + code + '"]');
       const name = network.querySelector('button[data-country="' + code + '"]');
       area.classList.add('highlight');
       name.classList.add('highlight');
-      if (event.target !== area) return;
-      label.textContent = name.textContent;
+      if (event.target !== area && code !== 'VN') return;
+      label.textContent = island || name.getAttribute('aria-label') || name.textContent;
       label.hidden = false;
       const bounds = world.getBoundingClientRect();
+      const anchor = code === 'VN' ? world.querySelector('.vn-islands').getBoundingClientRect() : null;
+      const x = anchor ? anchor.left + anchor.width / 2 : event.clientX;
+      const y = anchor ? anchor.top : event.clientY;
       const half = label.offsetWidth / 2;
-      label.style.left = Math.max(half, Math.min(bounds.width - half, event.clientX - bounds.left)) + 'px';
-      label.style.top = (event.clientY - bounds.top - 10) + 'px';
+      label.style.left = Math.max(half, Math.min(bounds.width - half, x - bounds.left)) + 'px';
+      label.style.top = (y - bounds.top - 10) + 'px';
     }
     network.addEventListener('pointerover', showCountry);
     network.addEventListener('click', showCountry);

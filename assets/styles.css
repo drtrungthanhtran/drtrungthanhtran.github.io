@@ -358,6 +358,28 @@ h1 .credential { font-size: .48em; letter-spacing: -.025em; font-weight: 710; }
 .network-world svg { display: block; width: 100%; height: auto; fill: var(--coast); stroke: var(--ocean); stroke-width: 2.6; }
 .network-world path[data-country] { fill: var(--accent); cursor: pointer; }
 .network-world path.highlight { fill: var(--bright); stroke: var(--ink); stroke-width: 5; filter: drop-shadow(0 0 12px var(--bright)); }
+/* Small geographic symbols retain a visible core on narrow screens. */
+.vn-islands circle {
+  fill: #ffd687;
+  stroke: #825221;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 7px #ecac47);
+  cursor: pointer;
+}
+[data-theme="dark"] .vn-islands circle { fill: #ffe4a3; stroke: #ffbd5b; }
+.network-world path.highlight[data-country="VN"] ~ .vn-islands circle {
+  fill: #fff4bb;
+  stroke: var(--bright);
+  filter: drop-shadow(0 0 12px #ffae37);
+}
+@media (max-width: 720px) {
+  .vn-islands circle { r: 19px; filter: drop-shadow(0 0 10px #eaa943); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .network-map.revealed .vn-islands { animation: islands-appear .6s ease-out .55s backwards; }
+}
+@keyframes islands-appear { from { opacity: 0; } }
 .network-label {
   position: absolute;
   transform: translate(-50%, -100%);
