@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const preview = new URLSearchParams(location.search);
   const fixed = {227:'doctors-day',228:'m0228',308:'womens-day',315:'m0315',323:'m0323',
-    617:'m0617',827:'m0828',828:'m0828',1020:'vn-womens-day',1120:'teachers-day'};
+    506:'dien-bien-phu',507:'dien-bien-phu',617:'m0617',827:'m0828',828:'m0828',1020:'vn-womens-day',1120:'teachers-day'};
   const festivals = [...Object.values(fixed),'new-year','tet','kings','reunion','bastille','national-day','christmas'];
   const animals = 'monkey rooster dog pig rat buffalo tiger cat dragon snake horse goat'.split(' ');
   // Vietnam civil dates for 28/12 (previous lunar year), 1/1 and 10/3. Non-leap months.
@@ -58,7 +58,7 @@
   }
 
   const resources = name => new URL(name+'?v='+script.dataset.version, script.src).href;
-  const files = {kings:'procession',reunion:'palace',bastille:'bastille-14-7','doctors-day':'doctors-day-27-2'};
+  const files = {'dien-bien-phu':'palace',kings:'procession',reunion:'palace',bastille:'bastille-14-7','doctors-day':'doctors-day-27-2'};
   const editions = {}; // Optional approved filename override keyed by festival-year.
   let loaded=false, last, timer;
   function refresh() {

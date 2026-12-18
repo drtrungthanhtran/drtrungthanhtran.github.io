@@ -477,3 +477,39 @@
     [data-mark="m0828"] .sea-motion{mask-image:linear-gradient(black var(--horizon),transparent calc(var(--horizon) + 108px))}
   }
 }
+
+@media screen{
+[data-couverture="doctors-day"] .portrait-stage::before,[data-couverture="dien-bien-phu"] .portrait-stage::before{display:none}
+.etch{position:absolute;background:var(--bright);mask:var(--engraving) center/contain no-repeat;opacity:.98}
+.rod{--engraving:url("cover-ink-rod.webp");width:calc(var(--left-air)*.67);height:44%;right:106%;top:30%}
+.school{--engraving:url("cover-ink-school.webp");width:calc(var(--right-air) - 2%);height:57%;left:103%;top:27%}
+.cycle{--engraving:url("cover-ink-cycle.webp");width:calc(var(--left-air) - 2%);height:50%;right:102%;top:32%}
+.hill{width:calc(var(--right-air) - 1%);left:102.5%;top:52%;transform:translateY(-50%);aspect-ratio:816/859}
+.bunker{--engraving:url("cover-ink-bunker.webp");inset:0}
+.tank-unit{--art:url("cover-ink-390.webp");aspect-ratio:800/351;right:103%;width:calc(var(--left-air) - 2%)}
+.tank-unit:before{opacity:1}
+.tank-unit:after{content:"";position:absolute;bottom:80%;width:1px;height:53%;background:var(--accent);left:32%}
+.tank-unit .silk{right:68%;width:20%;top:-33%}
+[data-couverture="national-day"] .portrait-stage::before{top:38%;opacity:.61;width:calc(var(--left-air) - 8%)}
+.podium{--engraving:url("cover-ink-podium.webp");width:calc(var(--left-air)*.57);aspect-ratio:654/784;right:106%;top:58%;opacity:1;background:#986538}
+[data-theme="dark"] .podium{background:#e8bc83}
+.ship{z-index:0;left:var(--sky-x);top:69.86%;width:clamp(62px,5.75vw,94px);height:auto;aspect-ratio:10/7;transform:translate(-66%,-54%);pointer-events:none}
+@media(max-width:767px){
+.school,.hill{left:107%;width:43%}.cycle{right:107%;width:43%}
+.tank-unit{width:44%;right:106%}.tank-unit .silk{right:68%;width:22%;top:-33%}
+.podium{top:60%;right:109%;width:31%}
+.ship{width:min(12vw,55px);top:var(--horizon)}
+}
+}
+@media screen{
+.tank-unit{aspect-ratio:1684/934;top:44%;width:var(--left-air);right:102%}
+.tank-unit:after,.tank-unit .silk{display:none}
+.hill{aspect-ratio:1;top:54%}
+.school{width:var(--right-air);left:101%;top:26%}
+.podium{width:calc(var(--left-air)*.69);aspect-ratio:1/1.187;top:53%;right:105%;background:#88532b}
+[data-couverture="national-day"] .portrait-stage::before{top:33%;width:calc(var(--left-air) - 9%)}
+@media(max-width:767px){
+.school{width:47%;left:105%}
+.tank-unit{width:47%;right:105%;top:46%}
+.podium{width:39%;right:106%;top:52%}
+}}

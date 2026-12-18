@@ -43,6 +43,11 @@
             'Tết là dịp gia đình sum họp, tưởng nhớ tổ tiên và đón xuân. Đào miền Bắc, mai miền Nam cùng báo xuân về. Hình con giáp gợi nhắc tranh Tết Đông Hồ.'],
       links:[['Vietnam Tourism','https://vietnam.travel/things-to-do/tet-vietnam-lunar-new-year/'],['UNESCO','https://ich.unesco.org/en/Decisions/20.COM/7.a.1']]
     },
+    'dien-bien-phu':{
+      name:['Điện Biên Phủ Victory','Chiến thắng Điện Biên Phủ'],date:['7 May','7 tháng 5'],
+      body:['On 7 May 1954, Vietnamese forces captured the French command post at Điện Biên Phủ. Civilian porters pushed heavily loaded bicycles along mountain trails to supply the campaign.','Ngày 7 tháng 5 năm 1954, quân ta chiếm sở chỉ huy quân Pháp tại Điện Biên Phủ. Trên những con đường núi, dân công đã đẩy xe đạp thồ chở lương thực tiếp tế cho chiến dịch.'],
+      links:[['Báo Chính phủ','https://baochinhphu.vn/ky-niem-57-nam-chien-thang-dien-bien-phu-7-5-1954-7-5-2011-chien-thang-lich-su-dien-bien-phu-vang-mai-khuc-anh-hung-ca-10274697.htm']]
+    },
     'doctors-day':{
       name:['Vietnamese Doctors’ Day','Ngày Thầy thuốc Việt Nam'], date:['27 February','27 tháng 2'],
       body:['Vietnam honours healthcare workers on 27 February. On this day I thank the teachers who guided me and the colleagues who care for patients alongside me.',
@@ -109,6 +114,9 @@
     }
   }
   function decorate(stage,id){
+    if(id==='doctors-day'){decoration(stage,'etch school');decoration(stage,'etch rod');return}
+    if(id==='dien-bien-phu'){decoration(stage,'etch cycle');const hill=decoration(stage,'hill');hill.append(element('i','etch bunker'));return}
+    if(id==='national-day')decoration(stage,'etch podium');
     if(['womens-day','vn-womens-day','teachers-day'].includes(id)){
       decoration(stage,'print-left');
       decoration(stage,'print-right');
@@ -205,6 +213,73 @@
     }};
   }
   // Match the projected sky and the horizon of the static artwork.
+  function vessel(hero,signal){
+    const canvas=decoration(hero,'ship','canvas');hero.append(canvas);
+    const g=canvas.getContext('2d');
+    const hull=document.createElement('canvas');
+    hull.width=400;hull.height=340;
+    const c=hull.getContext('2d');
+    c.scale(4,4);
+    c.strokeStyle='#111723';c.fillStyle='#0c131d';
+    c.lineJoin='round';
+    const curve=(path,fill=false,line=1.35)=>{
+      const p=new Path2D(path);c.lineWidth=line;
+      if(fill)c.fill(p);c.stroke(p);
+    };
+    curve('M6 68L29 69 36 73 72 73 90 67 79 80 Q50 84 14 81Z',true);
+    curve('M5 66L19 66 23 72 M71 72L99 61 M20 72V21 M45 74V2 M68 74V15',false,2.1);
+    curve('M8 68L21 23 44 6 68 18 98 62 M20 24L33 71 M44 7L58 73 M68 18L83 69 M22 22L5 65',false,.9);
+    curve('M22 30 Q12 46 8 59 L23 62 Q20 49 22 30 M73 30 Q78 49 76 63 L91 61Z',true);
+    for(const [x,y,w,h] of [[45,12,16,12],[45,27,21,15],[45,45,24,20],[68,24,13,13],[68,40,17,19],[22,31,10,12],[22,46,13,15]]){
+      c.save();c.translate(x,y);
+      const a=w*.58,b=w*.42;
+      curve('M'+(-a-2)+' 0l'+(w+4)+' -2',false,1.7)
+      const sail=new Path2D('M'+(-a)+' 0 L'+b+' -2 Q'+(b+6)+' '+(h/2)+' '+(b+3)+' '+h+' Q0 '+(h-3)+' '+(-a)+' '+(h+1)+' Q'+(-a+4)+' '+h/2+' '+(-a)+' 0Z');
+      c.fillStyle='#20202a';c.fill(sail);c.stroke(sail);
+      c.restore()
+    }
+    curve('M45 3L34 5 45 7Z',true)
+    let raf=0,clock;
+    function frame(t){
+      const size=canvas.getBoundingClientRect().width;
+      const d=Math.min(devicePixelRatio*1.6,4);
+      const w=Math.round(size*d);
+      if(!w)return;
+      if(w!==canvas.width){canvas.width=w;canvas.height=Math.round(w*.7)}
+      g.setTransform(w/200,0,0,w/200,0,0);g.clearRect(0,0,200,142);
+      const p=t/5.5;
+      const x=116+13*p,y=96-2.2*p+.34*Math.sin(2.28*t);
+      const scale=1-.028*p;
+      g.save();g.translate(x,y);g.scale(scale,scale);
+      for(let j=0;j<2;j++){
+        for(let i=0;i<32;i++){
+          const r=(i/32+t*.11)%1;
+          const yy=(j?-2:11)*r+Math.sin(12*r+t*2+j)*.5;
+          g.strokeStyle='rgba(255,235,194,'+(.97*(1-r)**.85)+')';
+          g.lineWidth=2.5+j*.7;g.beginPath();g.moveTo(-31-79*r,yy);
+          g.lineTo(-35-79*r,yy+.25);g.stroke();
+        }
+      }
+      for(let i=0;i<36;i++){
+        const dx=(.6+i*.14)*Math.sin(i*1.8-t*2.8);
+        g.globalAlpha=.96*(1-i/36)*(.69+.28*Math.sin(i*1.37+t*2));
+        g.drawImage(hull,0,320-i*8,400,9,-50+dx,i*1.1,100,1.36);
+      }
+      g.globalAlpha=1;
+      g.drawImage(hull,-50,-81,100,85);
+      g.restore();
+    }
+    function stop(){cancelAnimationFrame(raf);frame(5.5)}
+    function tick(){
+      if(signal.aborted)return;
+      let t=(clock?.currentTime??5500)/1000;
+      if(t>=5.5||clock?.playState==='idle'){stop();return}
+      frame(t);raf=requestAnimationFrame(tick)
+    }
+    window.addEventListener('resize',()=>frame(Math.min(5.5,(clock?.currentTime??5500)/1000)),{signal})
+    frame(0);
+    return {stop,reset(){frame(0)},play(){cancelAnimationFrame(raf);clock=hero.querySelector('.glow').getAnimations().find(a=>a.animationName==='starlight');tick()}}
+  }
   function seaMotion(hero,src,signal){
     const surface=decoration(hero,'sea-motion','canvas');
     const ctx=surface.getContext('2d'),image=new Image();
@@ -285,6 +360,7 @@
   function interactions(stage,{id,mark,clip,url},signal){
     const film=clip?shortFilm(stage.querySelector('canvas.corner'),clip,signal):null;
     const hero=stage.closest('.hero'),frame=stage.querySelector('.portrait-frame');
+    const boat=id==="m0828"?vessel(hero,signal):null;
     const sea=id==="m0828"?seaMotion(hero,url,signal):null;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const desktop=matchMedia('(hover: hover) and (pointer: fine)');
@@ -292,7 +368,7 @@
     const stop=()=>{
       clearTimeout(opening);
       film?.stop();
-      sea?.stop();
+      sea?.stop();boat?.stop();
       delete hero.dataset.play;
       for(const attr of ['role','tabindex','aria-labelledby','aria-label'])frame.removeAttribute(attr);
     };
@@ -309,7 +385,7 @@
         a.currentTime=0;
         a.play();
       }
-      sea?.play();
+      sea?.play();boat?.play();
     }
     function enable(){
       stop();
@@ -319,13 +395,13 @@
       if(mark)frame.setAttribute('aria-labelledby','profile-name');
       else frame.setAttribute('aria-label',text('Replay the illustration','Xem lại hiệu ứng'));
       if(!ready){
-        hero.dataset.play='waiting';
+        hero.dataset.play='waiting';boat?.reset();
         opening=setTimeout(()=>{ready=true;play(false)},350);
       }
     }
     if(document.readyState==='complete')enable();
     else {
-      hero.dataset.play='waiting';
+      hero.dataset.play='waiting';boat?.reset();
       window.addEventListener('load',enable,{signal,once:true});
     }
     reduced.addEventListener('change',()=>{ready=true;enable()},{signal});
@@ -368,7 +444,7 @@
       if(inside&&!hovering&&ready&&performance.now()>=nextHover){
         const busy=hero.getAnimations({subtree:true}).some(a=>
           a.animationName&&a.playState==='running'&&Number.isFinite(a.effect.getTiming().iterations));
-        if(!busy){nextHover=performance.now()+8000;play(true)}
+        if(!busy){nextHover=performance.now()+8000;play(id!=='m0828'&&id!=='reunion')}
       }
       hovering=inside;
     },{signal,passive:true});
