@@ -513,3 +513,7 @@
 .tank-unit{width:47%;right:105%;top:46%}
 .podium{width:39%;right:106%;top:52%}
 }}
+@media screen {
+  .podium.etch {aspect-ratio:3/4; mask:none; background: url(cover-ink-podium.webp?v=562) center/contain no-repeat; mask-image:linear-gradient(black 63%,transparent 99%); }
+  [data-theme="dark"] .podium.etch {filter:invert(1) sepia(.65) saturate(1.6)}
+}
